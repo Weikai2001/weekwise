@@ -3128,8 +3128,15 @@ function viewFocus() {
    ============================================================ */
 const PK = {
   work: { l: "Werk", c: 9 }, uni: { l: "Uni", c: 1 }, study: { l: "Studie", c: 0 }, gym: { l: "Gym", c: 6 },
-  sport: { l: "Sport", c: 2 }, english: { l: "Engels", c: 5 }, care: { l: "Verzorging", c: 7 }, other: { l: "Overig", c: 9 },
+  routine: { l: "Elke dag", c: 4 }, sport: { l: "Sport", c: 2 }, english: { l: "Engels", c: 5 }, care: { l: "Verzorging", c: 7 }, other: { l: "Overig", c: 9 },
 };
+const EVERY = [1, 2, 3, 4, 5, 6, 7];
+/* generic daily habits every new plan starts with; times are editable */
+const DEFAULT_ROUTINE = [
+  { id: "r-wake", title: "Op tijd opstaan", start: "07:00" }, { id: "r-face", title: "Gezicht wassen en crème", start: "07:10" },
+  { id: "r-water", title: "Genoeg water drinken" }, { id: "r-bag", title: "Spullen voor morgen klaarleggen", start: "21:30" },
+  { id: "r-bed", title: "Telefoon weg en naar bed", start: "22:45" },
+].map(x => ({ ...x, kind: "routine", days: EVERY }));
 const DAG = ["Maandag","Dinsdag","Woensdag","Donderdag","Vrijdag","Zaterdag","Zondag"];
 const DAG2 = ["ma","di","wo","do","vr","za","zo"];
 const MND = ["jan","feb","mrt","apr","mei","jun","jul","aug","sep","okt","nov","dec"];
@@ -3224,12 +3231,12 @@ function caughtUp(dk, it) {
   const x = planDay(to).extra.find(e => e.missed === dk && e.kind === it.kind);
   return !!x && isDone(planDay(to).st[x.id]);
 }
-function missedLastTime(kind, dk) {
+function missedLastTime(kind, dk, id) {
   if (!S.plan) return false;
   for (let i = 1; i <= 14; i++) {
     const k = addDaysKey(dk, -i);
     if (k < S.plan.start) return false;
-    const its = planItems(k).filter(x => x.check && x.kind === kind && !x.missed);
+    const its = planItems(k).filter(x => x.check && x.kind === kind && !x.missed && (!id || x.id === id));
     if (!its.length) continue;
     const st = planDay(k).st;
     if (its.every(x => st[x.id]?.s === "z")) continue;
@@ -3293,7 +3300,7 @@ function planRowHTML(it, dk) {
   if (e?.s === "m") meta.push("minimum gedaan");
   if (e?.s === "n") meta.push(`niet gedaan${e.why ? ": " + esc(e.why) : ""}${e.to ? ", inhalen " + nlDate(e.to) : ""}`);
   if (e?.s === "z") meta.push("ziek of geblesseerd");
-  const warn = it.check && !e && dk === todayKey() && !it.missed && missedLastTime(it.kind, dk) ? `<div class="row-meta pl-warn">Vorige keer overgeslagen. Vandaag telt.</div>` : "";
+  const warn = it.check && !e && dk === todayKey() && !it.missed && missedLastTime(it.kind, dk, it.kind === "routine" ? it.id : "") ? `<div class="row-meta pl-warn">Vorige keer overgeslagen. Vandaag telt.</div>` : "";
   const inner = `<div class="row-title">${esc(it.title)}</div>${meta.length ? `<div class="row-meta">${meta.join(" · ")}</div>` : ""}${warn}`;
   const go = it.check && !done && !e && !future
     && it.kind === "study" && dk === todayKey() ? `<button class="btn-quiet" data-action="pl-focus" data-id="${esc(it.id)}">Focus</button>` : "";
@@ -3375,7 +3382,7 @@ function viewToday() {
   const d = parseDateKey(dk), its = planItems(dk), t = dayTotals(dk), log = planDay(dk);
   const yk = addDaysKey(dk, -1), top = planDay(yk).top, topDone = isDone(log.st.top);
   const yOpen = dk === today && yk >= S.plan.start ? dayTotals(yk).open : 0;
-  const streak = fullDayStreak();
+  const streak = fullDayStreak(), daily = its.filter(i => i.kind === "routine"), blocks = its.filter(i => i.kind !== "routine");
   return `<div class="hero"><div><div class="line">Weekplan / ${d.getFullYear()}</div>
       <div class="hand">${esc(nextUpText(dk))} ✦</div></div><div class="photo">${photoSVG("city")}</div></div>
   <div class="weekbar">
@@ -3385,7 +3392,7 @@ function viewToday() {
       <button class="icon-btn" data-action="pl-day" data-d="1" aria-label="Volgende dag">${IC.right}</button></div>
   ${yOpen ? `<div class="banner banner-warn"><span>Gisteren staan nog ${yOpen} dingen open.</span><span class="spacer"></span><button data-action="pl-day" data-d="-1">Invullen</button></div>` : ""}
   ${howToHTML()}${tasksCardHTML(dk)}
-  ${S.plan.items.length ? "" : planSetupHTML()}${dk > today ? "" : checksHTML(dk)}
+  ${S.plan.items.some(i => i.kind !== "routine") ? "" : planSetupHTML()}${dk > today ? "" : checksHTML(dk)}
   <div class="home-grid"><div class="home-col">
     <div class="card pl-top"><div class="pl-count">${t.done}/${t.total}</div>
       <div class="grow"><div class="pl-big">${!t.total ? "Niets af te vinken" : t.done === t.total ? "Alles gedaan" : `Nog ${t.total - t.done} te gaan`}</div>
@@ -3395,7 +3402,10 @@ function viewToday() {
       <button class="check" data-action="pl-top" data-date="${dk}" aria-pressed="${topDone}" ${dk > today ? "disabled" : ""} aria-label="Gedaan: ${esc(top)}" style="${topDone ? "background:var(--success);border-color:var(--success)" : ""}">${IC.check}</button>
       <div class="row-main"><div class="row-title hand">${esc(top)}</div></div></div></div>` : ""}
     <div class="section-label">Dagplan</div>
-    <div class="card">${its.length ? `<div class="rows">${its.map(i => planRowHTML(i, dk)).join("")}</div>` : `<div class="empty" style="padding:10px">Niets gepland.</div>`}</div>
+    <div class="card">${blocks.length ? `<div class="rows">${blocks.map(i => planRowHTML(i, dk)).join("")}</div>`
+      : dk < S.plan.start && S.plan.items.length ? `<div class="empty" style="padding:10px">Je plan begint ${S.plan.start === addDaysKey(today, 1) ? "morgen" : "op " + nlDate(S.plan.start)}.</div><button class="btn btn-ghost" style="width:100%" data-action="pl-goto" data-k="${S.plan.start}">Bekijk die dag</button>`
+      : `<div class="empty" style="padding:10px">Niets gepland.</div>`}</div>
+    ${daily.length ? `<div class="section-label">Elke dag</div><div class="card"><div class="rows">${daily.map(i => planRowHTML(i, dk)).join("")}</div></div>` : ""}
     ${eventsOn(dk).length ? `<div class="section-label">Uit je agenda</div><div class="card"><div class="rows">${eventsOn(dk).map(e => agendaRowHTML({ kind: "ev", e })).join("")}</div></div>` : ""}
   </div><div class="home-col">
     <div class="section-label">Deze week</div><div class="card">${goalsHTML(weekKeyOf(d))}</div>
@@ -3406,7 +3416,7 @@ function viewWeek() {
   const today = todayKey();
   return `${weekbarHTML("all").replace("Previous week", "Vorige week").replace("Next week", "Volgende week").replace("Jump to another week", "Kies een week").replace(">Today<", ">Deze week<")}
   <div class="pl-days">${weekDates(UI.weekKey).map((d, i) => {
-    const dk = dateKeyOf(d), its = planItems(dk), t = dayTotals(dk);
+    const dk = dateKeyOf(d), its = planItems(dk).filter(i => i.kind !== "routine"), t = dayTotals(dk);
     return `<section class="card${dk === today ? " today" : ""}"><div class="pl-top"><h2 class="pl-big grow">${DAG[i]} <span class="pl-sub">${d.getDate()} ${MND[d.getMonth()]}</span></h2>
       ${t.total && dk <= today ? `<span class="date-chip">${t.done}/${t.total}</span>` : ""}</div>
       <div class="rows">${[...its.map(it => { const e = planDay(dk).st[it.id]; return [it.start, `<button class="row pl-nav${isDone(e) ? " done" : ""}${it.check ? "" : " quiet"}" data-action="pl-edit" data-id="${esc(it.id)}" data-date="${dk}">
@@ -3417,14 +3427,17 @@ function viewWeek() {
         .sort((a, b) => (a[0] || "99").localeCompare(b[0] || "99")).map(x => x[1]).join("") || `<div class="pl-sub" style="padding:10px 0">Vrij</div>`}</div>
       <button class="ghost-add" data-action="pl-new" data-dow="${i + 1}">${IC.plus}<span>Vast blok</span></button>
       <button class="ghost-add" data-action="open-task-sheet" data-cat="personal" data-week="${UI.weekKey}" data-date="${dk}">${IC.plus}<span>Taak</span></button></section>`;
-  }).join("")}</div>`;
+  }).join("")}</div>
+  <div class="section-label">Elke dag</div><div class="card"><div class="rows">${S.plan.items.filter(i => i.kind === "routine").sort((a, b) => (a.start || "99").localeCompare(b.start || "99")).map(i =>
+    `<button class="row pl-nav" data-action="pl-edit" data-id="${esc(i.id)}" data-date="${today}" data-scope="all"><span class="pl-time">${esc(i.start)}</span><span class="row-main"><span class="row-title">${esc(i.title)}</span>${i.days.length < 7 ? `<br><span class="row-meta">${i.days.map(n => DAG2[n - 1]).join(", ")}</span>` : ""}</span></button>`).join("")}</div>
+    <button class="ghost-add" data-action="pl-new" data-daily="1">${IC.plus}<span>Gewoonte toevoegen</span></button></div>`;
 }
 function viewProgress() {
   if (!S.plan) return planSetupHTML();
   const cw = currentWeekKey(), today = todayKey(), goals = S.plan.goals;
   const weeks = Array.from({ length: 8 }, (_, i) => addWeeks(cw, -i)).filter(w => w === cw || dateKeyOf(weekDates(w)[6]) >= S.plan.start);
   const sl = Array.from({ length: 7 }, (_, i) => planDay(addDaysKey(today, -i)).sleep).filter(Boolean);
-  const warn = [...new Set(S.plan.items.filter(i => i.check).map(i => i.kind))].filter(k => missedLastTime(k, today));
+  const warn = [...new Set(S.plan.items.filter(i => i.check && i.kind !== "routine").map(i => i.kind))].filter(k => missedLastTime(k, today));
   return `<div class="home-grid"><div class="home-col">
     <div class="section-label">Deze week</div><div class="card">${goalsHTML(cw)}</div>
     ${warn.length ? `<div class="banner banner-warn"><span>Vorige keer overgeslagen: ${warn.map(k => PK[k].l.toLowerCase()).join(", ")}. Niet nog een keer.</span></div>` : ""}
@@ -3484,7 +3497,7 @@ function checkinText(dk) {
 const PLAN_SHEETS = {
   planimport(p) {
     return `<h2>Dit weekplan gebruiken?</h2>
-      <p class="pl-sub" style="margin-bottom:12px">${p.plan.items.length} blokken en ${p.plan.goals.length} weekdoelen. ${S.plan ? "Je huidige plan wordt vervangen. Wat je al hebt afgevinkt, blijft bewaard." : "Je oude taken en gewoontes blijven bewaard."}</p>
+      <p class="pl-sub" style="margin-bottom:12px">${p.plan.items.length} blokken en ${p.plan.goals.length} weekdoelen. ${S.plan ? "Je huidige weekplan wordt vervangen. Je taken en wat je al hebt afgevinkt blijven staan." : "Je taken blijven staan."}</p>
       <div class="sheet-footer"><button class="btn btn-ghost" data-action="sheet-close">Annuleren</button><button class="btn btn-primary" data-action="pl-import">Gebruiken</button></div>`;
   },
   planpaste(p) {
@@ -3527,6 +3540,7 @@ function setTaskDay(k) { // no re-render: keeps the text that is being typed
 }
 const PLAN_ACTIONS = {
   "pl-day"(el) { UI.checkOpen = null; UI.taskDay = null; UI.planDate = addDaysKey(isDK(UI.planDate) ? UI.planDate : todayKey(), +el.dataset.d); if (UI.planDate > addDaysKey(todayKey(), 7)) UI.planDate = addDaysKey(todayKey(), 7); render(); },
+  "pl-goto"(el) { UI.taskDay = null; UI.checkOpen = null; UI.planDate = el.dataset.k; render(); window.scrollTo(0, 0); },
   "pl-self"() { if (!S.plan) ACTIONS["pl-empty"](); else navTo("week"); },
   "pl-howto"() { try { localStorage.setItem("planner.howto", "1"); } catch {} render(); },
   "pl-taskday"(el) { setTaskDay(el.dataset.k); el.closest("form").querySelector('[data-draft-id="pl-task"]').focus(); },
@@ -3584,15 +3598,15 @@ const PLAN_ACTIONS = {
     openSheet("planimport", { plan });
   },
   "pl-import"() { const plan = UI.sheet.params.plan; if (dispatch({ t: "plan.set", plan }, { silent: true }) === false) return; UI.view = "today"; closeSheet(); toast("Je weekplan staat klaar"); },
-  "pl-empty"() { dispatch({ t: "plan.set", plan: { items: [], goals: [], rules: [] } }, { silent: true }); navTo("week"); },
+  "pl-empty"() { dispatch({ t: "plan.set", plan: { items: DEFAULT_ROUTINE, goals: [], rules: [] } }, { silent: true }); navTo("week"); },
   "pl-edit"(el) {
     const dk = el.dataset.date, it = planFind(el.dataset.id, dk); if (!it) return;
     const once = !S.plan.items.some(x => x.id === it.id);
-    openSheet("planitem", { date: dk, once, scope: "once", draft: { ...it, days: [...it.days], on: dk } });
+    openSheet("planitem", { date: dk, once, scope: el.dataset.scope || "once", draft: { ...it, days: [...it.days], on: dk } });
   },
   "pl-scope"(el) { syncDraftInputs(); UI.sheet.params.scope = el.dataset.k; UI.confirm2 = null; renderSheet(); },
   "pl-on"(el) { draftSet("on", el.dataset.k); },
-  "pl-new"(el) { openSheet("planitem", { isNew: true, draft: { id: newId("pi"), title: "", kind: "other", days: [+el.dataset.dow], start: "", end: "", check: true, mini: "", bring: "", from: todayKey() } }); },
+  "pl-new"(el) { openSheet("planitem", { isNew: true, draft: { id: newId("pi"), title: "", kind: el.dataset.daily ? "routine" : "other", days: el.dataset.daily ? [...EVERY] : [+el.dataset.dow], start: "", end: "", check: true, mini: "", bring: "", from: todayKey() } }); },
   "pl-kind"(el) { draftSet("kind", el.dataset.k); },
   "pl-chk"() { draftSet("check", !UI.sheet.params.draft.check); },
   "pl-dow"(el) { const n = +el.dataset.n, d = UI.sheet.params.draft.days; draftSet("days", d.includes(n) ? d.filter(x => x !== n) : [...d, n]); },
