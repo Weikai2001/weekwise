@@ -1,6 +1,6 @@
 # WeekWise
 
-Personal week plan: a fixed weekly rhythm, daily yes/no check-off with catch-up moments, a gym log and weekly goals.
+Personal week plan: a fixed weekly rhythm, daily yes/no check-off with catch-up moments, one-off tasks and weekly goals.
 Live at: https://weikai2001.github.io/weekwise/
 
 Everything is in `index.html`. The older task planner, calendar, focus timer and habit tracker are still there under "Meer".

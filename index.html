@@ -2,7 +2,7 @@
 <html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"></head><body>
 <title>MasterChen</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+10&family=JetBrains+Mono:wght@400;500;700&family=Reenie+Beanie&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap">
 <style>
 /* ================= tokens ================= */
 :root {
@@ -23,9 +23,8 @@
   --shadow:0 1px 2px rgb(24 24 36 / .05), 0 4px 14px rgb(24 24 36 / .06);
   --sheet-shadow:0 -8px 40px rgb(24 24 36 / .18);
   --r-sm:0px; --r-md:0px; --r-lg:0px;
-  --font-ui:"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
-  --font-display:"Jersey 10", "JetBrains Mono", ui-monospace, monospace;
-  --font-hand:"Reenie Beanie", "Segoe Print", "Bradley Hand", cursive;
+  --font-ui:"Inter", -apple-system, "Segoe UI", system-ui, sans-serif;
+  --font-display:"Space Grotesk", "Inter", "Segoe UI", system-ui, sans-serif;
   --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .24 0 0 0 .55 -.2'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
 }
 @media (prefers-color-scheme: dark) {
@@ -583,7 +582,7 @@ textarea.text-input { resize: vertical; min-height: 70px; line-height: 1.5; }
 .pl-top .grow, .grow { flex: 1; min-width: 0; }
 .pl-big { font: 600 16px/1.35 var(--font-display); }
 .pl-sub { font-size: 13px; color: var(--text-2); }
-.pl-time { width: 44px; flex-shrink: 0; font-size: 12.5px; font-weight: 600; color: var(--text-2); font-variant-numeric: tabular-nums; }
+.pl-time { width: 48px; flex-shrink: 0; font-size: 14.5px; font-weight: 600; color: var(--text-2); font-variant-numeric: tabular-nums; }
 .pl-blank { width: 24px; height: 24px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; }
 .row.now { background: var(--surface-2); padding-inline: 8px; margin-inline: -8px; }
 .row.quiet .row-title { color: var(--text-2); font-weight: 400; }
@@ -605,28 +604,26 @@ textarea.text-input { resize: vertical; min-height: 70px; line-height: 1.5; }
 .pl-table tr:first-child th { border-top: 0; color: var(--text-2); font-weight: 600; }
 .pl-table th:first-child, .pl-table td:first-child { text-align: left; }
 .pl-table td.ok { color: var(--success); font-weight: 600; }
-.gym-sets { display: grid; grid-template-columns: 48px 1fr 1fr; gap: 8px; align-items: center; margin-top: 10px; font-size: 13px; color: var(--text-2); }
-.gym-sets .text-input { font-size: 16px; text-align: center; padding: 6px; }
 .pl-rules { margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.6; }
 .pl-nav { width: 100%; text-align: left; }
 .pl-nav svg { width: 20px; height: 20px; color: var(--text-2); flex-shrink: 0; }
 
 /* ================= archive look: paper, pixel type, thin rules, burgundy ================= */
-body { font-size: 13.5px; background-image: var(--grain); }
+body { font-size: 16px; background-image: var(--grain); }
 #sidebar { background-image: var(--grain); }
 .card, .ring-card, .sheet, .cal-cell, .cw-col, .hchip, .quick-add { border: 1px solid var(--line); box-shadow: none; }
 .sheet { background-image: var(--grain); }
-.view-title { font: 400 clamp(56px, 17vw, 84px)/.8 var(--font-display); text-transform: uppercase; letter-spacing: 0; }
-.osbar { display: flex; align-items: center; gap: 12px; background: var(--ink); color: var(--on-ink); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; padding: 7px 12px; margin-bottom: 16px; }
+.view-title { font: 700 clamp(34px, 9vw, 48px)/1.05 var(--font-display); letter-spacing: -.01em; }
+.osbar { display: flex; align-items: center; gap: 12px; background: var(--ink); color: var(--on-ink); font-size: 13px; padding: 7px 12px; margin-bottom: 16px; }
 .osbar .sq { margin-left: auto; display: flex; gap: 4px; }
 .osbar .sq i, .section-label::after { width: 9px; height: 9px; background: currentColor; }
 #topbar { align-items: flex-end; margin-bottom: 8px; }
-.section-label { border: 1px solid var(--line); border-bottom: 0; background: var(--surface); color: var(--text); font-weight: 700; letter-spacing: .04em; margin: 20px 0 0; padding: 9px 12px; }
+.section-label { border: 1px solid var(--line); border-bottom: 0; background: var(--surface); color: var(--text); font: 700 15px/1.3 var(--font-ui); letter-spacing: 0; text-transform: none; margin: 20px 0 0; padding: 10px 14px; }
 .section-label::before { content: "+"; color: var(--accent); }
 .section-label::after { content: ""; margin-left: auto; box-shadow: -13px 0 0 -1px var(--surface), -13px 0 0 0 currentColor, -26px 0 0 -1px var(--surface), -26px 0 0 0 currentColor; }
 .home-col > .section-label:first-child { margin-top: 0; }
 .home-col > .section-label + .habit-chips, .home-col > .section-label + .ring-cards { margin-top: 10px; }
-.btn, .btn-quiet, .btn-danger { text-transform: uppercase; font-size: 12px; letter-spacing: .04em; }
+.btn, .btn-quiet, .btn-danger { font-size: 15px; }
 .btn-primary { background: var(--accent); color: var(--on-accent); }
 .btn-ghost { background: transparent; border: 1px solid var(--line); }
 .btn-ghost:hover { background: var(--surface-2); }
@@ -642,27 +639,33 @@ body { font-size: 13.5px; background-image: var(--grain); }
 .row + .row { border-top: 1px dotted var(--line); }
 .weekbar { background: var(--bg); background-image: var(--grain); }
 .weekbar .icon-btn { border: 1px solid var(--line); background: var(--surface); }
-.weekbar-label { font: 400 28px/1 var(--font-display); text-transform: uppercase; }
+.weekbar-label { font: 700 19px/1.2 var(--font-display); }
 .weekbar-label .sub { text-transform: none; color: var(--text-2); }
 .banner { border-radius: 0; border: 1px solid currentColor; }
 .text-input { border-width: 1px; border-color: var(--line); background: var(--field); }
-.pl-big, .sheet h2, .course-name, .habit-name { font: 400 24px/1.05 var(--font-display); }
-.pl-sub { font-size: 12.5px; }
-.focus-stat { font: 400 40px/.9 var(--font-display); }
+.pl-big, .sheet h2, .course-name, .habit-name { font: 700 18px/1.3 var(--font-display); }
+.pl-sub { font-size: 14px; }
+.row-title { font-size: 16px; }
+.row-meta, .weekbar-label .sub, .hint, .field > label, .lbl, .banner { font-size: 14px; }
+.chip, .date-chip { font-size: 14px; }
+.pl-goal .top, .pl-rules, .switch-row .lbl { font-size: 15.5px; }
+.pl-table { font-size: 14.5px; }
+.quick-add input, .text-input { font-size: 16px; }
+#save-chip { font-size: 13px; }
+.focus-stat { font: 700 30px/1.1 var(--font-display); }
 .sheet { border-radius: 0; }
 @media (max-width: 899px) { .home-col + .home-col { margin-top: 20px; } }
-.lvl-badge, .lvl-rank, .focus-count, .focus-preview, .cal-title, .cw-head { font-weight: 400; }
 .pl-bar { border-radius: 0; background: var(--surface-3); }
 .pl-bar i, .goal-segs i.on, .goal-segs i.extra { background: var(--accent); }
 .goal-segs i, .xp-bar, .xp-bar i { border-radius: 0; }
 .row.now { background: var(--accent-soft); }
 #tabbar { border-top: 1px solid var(--line); }
-#tabbar button { font-size: 10px; text-transform: uppercase; }
+#tabbar button { font-size: 12px; }
 #tabbar button[aria-current="true"] { background: var(--accent); color: var(--on-accent); }
-.hand { font: 400 25px/1.05 var(--font-hand); letter-spacing: .01em; }
+.hand { font: 600 17px/1.4 var(--font-ui); }
 
-.hero { display: grid; grid-template-columns: 1fr 128px; gap: 14px; align-items: center; margin: 2px 0 16px; }
-.hero .line { color: var(--accent); font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; }
+.hero { display: grid; grid-template-columns: 1fr 100px; gap: 14px; align-items: center; margin: 2px 0 16px; }
+.hero .line { color: var(--accent); font-weight: 700; font-size: 15px; }
 .hero .hand { color: var(--text-2); margin-top: 8px; }
 .photo { position: relative; background: #ece5d8; padding: 6px 6px 16px; transform: rotate(3deg); border: 1px solid rgb(0 0 0 / .18); }
 .photo svg { display: block; width: 100%; height: auto; }
@@ -671,16 +674,17 @@ body { font-size: 13.5px; background-image: var(--grain); }
 .blocks i { width: 18px; height: 18px; border: 1px solid var(--line); }
 .blocks i.on { background: var(--accent); border-color: var(--accent); }
 .blocks i.no { background: repeating-linear-gradient(45deg, var(--line) 0 1px, transparent 1px 5px); }
-.pl-count { font: 400 62px/.8 var(--font-display); }
+.pl-count { font: 700 42px/1 var(--font-display); }
 
 @media (min-width: 900px) {
   #main { max-width: 1240px; }
   #sidebar { border-right: 1px solid var(--line); }
-  .wordmark { font: 400 36px/1 var(--font-display); text-transform: uppercase; }
-  .nav-item { font-size: 12px; text-transform: uppercase; border: 1px solid transparent; border-bottom-color: var(--border); border-radius: 0; }
+  .wordmark { font: 700 24px/1.1 var(--font-display); }
+  .nav-item { font-size: 15px; border: 1px solid transparent; border-bottom-color: var(--border); border-radius: 0; }
   .nav-item[aria-current="true"] { background: var(--accent); color: var(--on-accent); }
-  .side-photo { margin: auto 26px 6px; }
-  .hero { grid-template-columns: 1fr 150px; }
+  .nav-section { font-size: 13px; text-transform: none; letter-spacing: 0; color: var(--text-2); }
+  .side-photo { margin: auto 40px 6px; }
+  .hero { grid-template-columns: 1fr 120px; }
 }
 @media (max-width: 899px) { .side-photo { display: none; } }
 @media (min-width: 1100px) {
@@ -688,13 +692,13 @@ body { font-size: 13.5px; background-image: var(--grain); }
   .pl-days .card { border: 0; padding: 10px 9px; min-height: 420px; display: flex; flex-direction: column; background-clip: padding-box; }
   .pl-days .card + .card { border-left: 1px solid var(--line); }
   .pl-days .pl-top { gap: 4px; min-height: 40px; align-items: flex-start; }
-  .pl-days .pl-big { font-size: 22px; }
-  .pl-days .pl-big .pl-sub { display: block; font: 400 11.5px/1.3 var(--font-ui); }
+  .pl-days .pl-big { font-size: 16px; }
+  .pl-days .pl-big .pl-sub { display: block; font: 400 13px/1.3 var(--font-ui); }
   .pl-days .row { flex-wrap: wrap; gap: 2px 7px; padding: 8px 4px; align-content: center; }
   .pl-days .row-main { flex-basis: 100%; padding: 0; order: 3; }
-  .pl-days .row-title { font-size: 12.5px; }
-  .pl-days .pl-time { width: auto; font-size: 11px; }
-  .pl-days .ghost-add { margin-top: auto; font-size: 11.5px; }
+  .pl-days .row-title { font-size: 14.5px; }
+  .pl-days .pl-time { width: auto; font-size: 13px; }
+  .pl-days .ghost-add { font-size: 13px; min-height: 36px; }
 }
 </style>
 
@@ -802,7 +806,7 @@ function nowIso() { return new Date().toISOString(); }
    ============================================================ */
 const CURRENT_SCHEMA = 3;
 const CATS = ["study", "work", "personal"];
-const CAT_LABEL = { study: "Study", work: "Work", personal: "Personal" };
+const CAT_LABEL = { study: "Studie", work: "Werk", personal: "Privé" };
 const GROUP_NOUN = { study: "course", work: "project" };
 const GROUP_NOUN_PLURAL = { study: "Courses", work: "Projects" };
 
@@ -1633,7 +1637,7 @@ function eventsOn(dateKey) {
   return evByDateCache.get(dateKey) || [];
 }
 function evTime(e) {
-  if (e.allDay) return "all day";
+  if (e.allDay) return "hele dag";
   const d = new Date(e.start);
   if (isNaN(d)) return "";
   const f = (x) => String(x.getHours()).padStart(2, "0") + ":" + String(x.getMinutes()).padStart(2, "0");
@@ -2037,7 +2041,7 @@ document.addEventListener("visibilitychange", () => {
    components — helpers, icons, rows, charts, sheet, toast, shell
    ============================================================ */
 const UI = {
-  view: "today", planDate: null, gymSid: null, plannerTab: "study", weekKey: currentWeekKey(),
+  view: "today", planDate: null, plannerTab: "study", weekKey: currentWeekKey(),
   calYear: new Date().getFullYear(), calMonth0: new Date().getMonth(),
   calMode: "month", calDay: null,
   selectedDay: null, sheet: null, insightsOpen: {}, homeAnytimeOpen: false,
@@ -2059,7 +2063,6 @@ function taskContextLabel(t) {
 
 /* icons */
 const IC = {
-  gym: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7v10M17 7v10M3.5 9.5v5M20.5 9.5v5M7 12h10"/></svg>',
   chart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-7M12 20V5M19 20v-10"/></svg>',
   more: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
   home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>',
@@ -2369,7 +2372,7 @@ function taskRowHTML(t, opts = {}) {
   let chip = "";
   if (t.dueDate && !opts.hideDate) {
     const overdue = !done && t.dueDate < todayKey();
-    chip = `<span class="date-chip${overdue ? " overdue" : ""}">${esc(opts.longDate ? fmtDateShort(t.dueDate) : fmtDayNum(t.dueDate))}${t.dueTime ? " · " + esc(t.dueTime) : ""}${overdue ? " · late" : ""}</span>`;
+    chip = `<span class="date-chip${overdue ? " overdue" : ""}">${esc(opts.longDate ? fmtDateShort(t.dueDate) : fmtDayNum(t.dueDate))}${t.dueTime ? " · " + esc(t.dueTime) : ""}${overdue ? " · te laat" : ""}</span>`;
   } else if (t.dueTime && opts.hideDate) {
     chip = `<span class="date-chip">${esc(t.dueTime)}</span>`;
   }
@@ -2531,7 +2534,6 @@ function toast(text, action) {
 const NAV = [
   { view: "today", label: "Vandaag", icon: "planner" },
   { view: "week", label: "Week", icon: "calendar" },
-  { view: "gym", label: "Gym", icon: "gym" },
   { view: "progress", label: "Voortgang", icon: "chart" },
   { view: "more", label: "Meer", icon: "more" },
 ];
@@ -3141,7 +3143,7 @@ function normItem(i) {
   return { id: i.id, title: String(i.title || "").slice(0, 80) || "Blok", kind: Object.hasOwn(PK, i.kind) ? i.kind : "other", days,
     start: isHM(i.start) ? i.start : "", end: isHM(i.end) ? i.end : "", check: i.check !== false,
     mini: String(i.mini || "").slice(0, 80), bring: String(i.bring || "").slice(0, 80),
-    gym: okKey(i.gym) ? i.gym : "", from: isDK(i.from) ? i.from : "" };
+    from: isDK(i.from) ? i.from : "" };
 }
 function normPlan(p) {
   if (!isObj(p) || !Array.isArray(p.items)) return null;
@@ -3151,11 +3153,6 @@ function normPlan(p) {
     items: p.items.map(normItem).filter(Boolean).slice(0, 100),
     goals: (Array.isArray(p.goals) ? p.goals : []).filter(g => isObj(g) && Object.hasOwn(PK, g.kind))
       .map(g => ({ kind: g.kind, label: String(g.label || PK[g.kind].l).slice(0, 40), unit: g.unit === "min" ? "min" : "x", target: clampInt(g.target, 1, 6000, 1) })).slice(0, 10),
-    gym: (Array.isArray(p.gym) ? p.gym : []).filter(s => isObj(s) && okKey(s.id)).map(s => ({ id: s.id, name: String(s.name || s.id).slice(0, 40),
-      ex: (Array.isArray(s.ex) ? s.ex : []).filter(e => isObj(e) && okKey(e.id)).map(e => {
-        const lo = clampInt(e.lo, 1, 600, 8);
-        return { id: e.id, name: String(e.name || "Oefening").slice(0, 60), sets: clampInt(e.sets, 1, 8, 3), lo, hi: Math.max(lo, clampInt(e.hi, 1, 600, 12)), unit: e.unit === "sec" ? "sec" : "kg" };
-      }).slice(0, 20) })).slice(0, 10),
     rules: (Array.isArray(p.rules) ? p.rules : []).map(r => String(r).slice(0, 200)).slice(0, 12),
   };
 }
@@ -3164,7 +3161,7 @@ function normPlanLog(l) {
   if (!isObj(l)) return out;
   for (const [dk, v] of Object.entries(l)) {
     if (!isDK(dk) || !isObj(v)) continue;
-    const n = { st: {}, extra: [], gym: {} };
+    const n = { st: {}, extra: [], hide: [] };
     for (const [id, e] of Object.entries(isObj(v.st) ? v.st : {})) {
       if (!okKey(id) || !isObj(e) || !["y", "m", "n", "z"].includes(e.s)) continue;
       n.st[id] = { s: e.s, k: String(e.k || "other"), m: Math.max(0, Math.floor(Number(e.m)) || 0) };
@@ -3172,20 +3169,15 @@ function normPlanLog(l) {
       if (isDK(e.to)) n.st[id].to = e.to;
     }
     n.extra = (Array.isArray(v.extra) ? v.extra : []).map(x => { const i = normItem(x); if (i && isDK(x.missed)) i.missed = x.missed; return i; }).filter(Boolean);
-    for (const [sid, exs] of Object.entries(isObj(v.gym) ? v.gym : {})) {
-      if (!okKey(sid) || !isObj(exs)) continue;
-      for (const [eid, sets] of Object.entries(exs)) if (okKey(eid) && Array.isArray(sets))
-        (n.gym[sid] ||= {})[eid] = sets.slice(0, 8).map(s => Array.isArray(s) ? [numOrNull(s[0]), numOrNull(s[1])] : [null, null]);
-    }
+    n.hide = (Array.isArray(v.hide) ? v.hide : []).filter(okKey);
     if (Number(v.sleep) > 0) n.sleep = Math.min(16, Number(v.sleep));
     if (v.top) n.top = String(v.top).slice(0, 120);
-    if (Object.keys(n.st).length || n.extra.length || Object.keys(n.gym).length || n.sleep || n.top) out[dk] = n;
+    if (Object.keys(n.st).length || n.extra.length || n.hide.length || n.sleep || n.top) out[dk] = n;
   }
   return out;
 }
-function numOrNull(v) { if (v === null || v === "" || v === undefined) return null; const n = Number(String(v).replace(",", ".")); return Number.isFinite(n) && n >= 0 && n < 2000 ? n : null; }
-function planDay(dk) { return S.planLog[dk] || { st: {}, extra: [], gym: {} }; }
-function planDayRW(dk) { return (S.planLog[dk] ||= { st: {}, extra: [], gym: {} }); }
+function planDay(dk) { return S.planLog[dk] || { st: {}, extra: [], hide: [] }; }
+function planDayRW(dk) { return (S.planLog[dk] ||= { st: {}, extra: [], hide: [] }); }
 
 /* ops; returns undefined when the op is not a plan op */
 function applyPlanOp(op) {
@@ -3198,7 +3190,6 @@ function applyPlanOp(op) {
       return true;
     }
     case "plan.itemDel": { if (!S.plan) return false; S.plan.items = S.plan.items.filter(x => x.id !== op.id); return true; }
-    case "plan.gym": { if (!S.plan) return false; S.plan = normPlan({ ...S.plan, gym: op.gym }); return true; }
     case "plan.log": {
       const d = planDayRW(op.date);
       if (op.entry) d.st[op.id] = { ...op.entry }; else delete d.st[op.id];
@@ -3206,8 +3197,8 @@ function applyPlanOp(op) {
     }
     case "plan.extra": { const d = planDayRW(op.date); d.extra = d.extra.filter(x => x.id !== op.item.id); d.extra.push({ ...op.item }); return true; }
     case "plan.extraDel": { const d = planDayRW(op.date); d.extra = d.extra.filter(x => x.id !== op.id); delete d.st[op.id]; return true; }
+    case "plan.hide": { const d = planDayRW(op.date); d.hide = d.hide.filter(x => x !== op.id); if (op.on) d.hide.push(op.id); return true; }
     case "plan.day": { const d = planDayRW(op.date); for (const k of ["sleep", "top"]) if (k in op.patch) { if (op.patch[k]) d[k] = op.patch[k]; else delete d[k]; } return true; }
-    case "plan.sets": { const d = planDayRW(op.date); (d.gym[op.sid] ||= {})[op.eid] = op.sets; return true; }
   }
 }
 
@@ -3215,7 +3206,7 @@ function applyPlanOp(op) {
 function planItems(dk) {
   if (!S.plan) return [];
   const dow = isoDow(parseDateKey(dk)) + 1;
-  const base = dk >= S.plan.start ? S.plan.items.filter(i => i.days.includes(dow) && (!i.from || dk >= i.from)) : [];
+  const base = dk >= S.plan.start ? S.plan.items.filter(i => i.days.includes(dow) && (!i.from || dk >= i.from) && !planDay(dk).hide.includes(i.id)) : [];
   return [...base, ...planDay(dk).extra].sort((a, b) => (a.start || "99").localeCompare(b.start || "99"));
 }
 const isDone = (e) => !!e && (e.s === "y" || e.s === "m");
@@ -3262,22 +3253,6 @@ function fullDayStreak() {
   }
   return n;
 }
-function lastSets(eid, before) {
-  for (const dk of Object.keys(S.planLog).filter(k => k < before).sort().reverse())
-    for (const exs of Object.values(S.planLog[dk].gym)) {
-      const sets = (exs[eid] || []).filter(s => s[1]);
-      if (sets.length) return { dk, sets };
-    }
-  return null;
-}
-function nextWeight(ex, last) {
-  if (!last || ex.unit !== "kg") return null;
-  const kg = Math.max(...last.sets.map(s => s[0] || 0));
-  if (!kg) return null;
-  const up = last.sets.length >= ex.sets && last.sets.every(s => s[1] >= ex.hi && (s[0] || 0) >= kg);
-  return { kg: up ? kg + 2.5 : kg, up };
-}
-
 /* drawn "photos" for the collage look */
 function photoSVG(kind) {
   const win = (x, y, w, h, seed) => { let o = ""; for (let r = 0; r < h / 7 - 1; r++) for (let c = 0; c < w / 6 - 1; c++) if ((r * 7 + c * 5 + seed) % 11 < 2) o += `<rect x="${x + 3 + c * 6}" y="${y + 4 + r * 7}" width="2" height="3"/>`; return o; };
@@ -3313,11 +3288,18 @@ function planRowHTML(it, dk) {
   const warn = it.check && !e && dk === todayKey() && !it.missed && missedLastTime(it.kind, dk) ? `<div class="row-meta pl-warn">Vorige keer overgeslagen. Vandaag telt.</div>` : "";
   const inner = `<div class="row-title">${esc(it.title)}</div>${meta.length ? `<div class="row-meta">${meta.join(" · ")}</div>` : ""}${warn}`;
   const go = it.check && !done && !e && !future
-    ? (it.kind === "gym" && it.gym ? `<button class="btn-quiet" data-action="pl-gym" data-sid="${esc(it.gym)}">Open</button>`
-      : it.kind === "study" && dk === todayKey() ? `<button class="btn-quiet" data-action="pl-focus" data-id="${esc(it.id)}">Focus</button>` : "") : "";
+    && it.kind === "study" && dk === todayKey() ? `<button class="btn-quiet" data-action="pl-focus" data-id="${esc(it.id)}">Focus</button>` : "";
   return `<div class="row${done ? " done" : ""}${it.check ? "" : " quiet"}${now ? " now" : ""}">
     <span class="pl-time">${esc(it.start)}</span>${mark}
     ${it.check && !future ? `<button class="row-main" data-action="pl-skip" data-id="${esc(it.id)}" data-date="${dk}">${inner}</button>` : `<div class="row-main">${inner}</div>`}${go}</div>`;
+}
+function dayTasks(dk) { return S.tasks.filter(t => t.dueDate === dk).sort((a, b) => (a.dueTime || "99").localeCompare(b.dueTime || "99") || byOrder(a, b)); }
+function nextUpText(dk) {
+  if (dk !== todayKey()) return "Kleine stappen, elke dag";
+  const n = new Date(), now = String(n.getHours()).padStart(2, "0") + ":" + String(n.getMinutes()).padStart(2, "0"), st = planDay(dk).st;
+  const its = planItems(dk).filter(i => i.start && !st[i.id]);
+  const cur = its.find(i => i.start <= now && i.end > now), next = its.find(i => i.start > now);
+  return cur ? `Nu: ${cur.title}` : next ? `Straks: ${next.title} om ${next.start}` : "Klaar voor vandaag, goed bezig";
 }
 function goalsHTML(wk) {
   return S.plan.goals.map(g => {
@@ -3341,9 +3323,9 @@ function viewToday() {
   const d = parseDateKey(dk), its = planItems(dk), t = dayTotals(dk), log = planDay(dk);
   const yk = addDaysKey(dk, -1), top = planDay(yk).top, topDone = isDone(log.st.top);
   const yOpen = dk === today && yk >= S.plan.start ? dayTotals(yk).open : 0;
-  const streak = fullDayStreak();
+  const streak = fullDayStreak(), tasks = dayTasks(dk), late = dk === today ? overdueTasks().filter(x => x.dueDate) : [];
   return `<div class="hero"><div><div class="line">Weekplan / ${d.getFullYear()}</div>
-      <div class="hand">${top ? "één taak, één dag tegelijk" : "kleine stappen, elke dag"} ✦</div></div><div class="photo">${photoSVG("city")}</div></div>
+      <div class="hand">${esc(nextUpText(dk))} ✦</div></div><div class="photo">${photoSVG("city")}</div></div>
   <div class="weekbar">
       <button class="icon-btn" data-action="pl-day" data-d="-1" aria-label="Vorige dag">${IC.left}</button>
       <div class="weekbar-label"><span>${DAG[isoDow(d)]} ${d.getDate()} ${MND[d.getMonth()]}</span><span class="sub">Week ${parseWeekKey(weekKeyOf(d)).week}</span></div>
@@ -3360,6 +3342,12 @@ function viewToday() {
       <div class="row-main"><div class="row-title hand">${esc(top)}</div></div></div></div>` : ""}
     <div class="section-label">Dagplan</div>
     <div class="card">${its.length ? `<div class="rows">${its.map(i => planRowHTML(i, dk)).join("")}</div>` : `<div class="empty" style="padding:10px">Niets gepland.</div>`}</div>
+    ${eventsOn(dk).length ? `<div class="section-label">Uit je agenda</div><div class="card"><div class="rows">${eventsOn(dk).map(e => agendaRowHTML({ kind: "ev", e })).join("")}</div></div>` : ""}
+    <div class="section-label">Taken</div><div class="card">
+      ${late.length ? `<div class="pl-sub pl-warn">Nog open van eerder</div><div class="rows">${late.map(x => taskRowHTML(x, { hideContext: true })).join("")}</div>` : ""}
+      ${tasks.length ? `<div class="rows">${tasks.map(x => taskRowHTML(x, { hideContext: true, hideDate: true })).join("")}</div>` : ""}
+      <form class="quick-add" data-form="pl-task" data-date="${dk}" style="margin-top:8px"><input type="text" data-draft-id="pl-task" maxlength="200" placeholder="14:30 Kapper bellen" aria-label="Taak toevoegen"><button class="icon-btn" aria-label="Toevoegen">${IC.plus}</button></form>
+    </div>
   </div><div class="home-col">
     ${dk > today ? "" : `<div class="section-label">Avondcheck-in</div>
     <div class="card">
@@ -3379,40 +3367,15 @@ function viewWeek() {
     const dk = dateKeyOf(d), its = planItems(dk), t = dayTotals(dk);
     return `<section class="card${dk === today ? " today" : ""}"><div class="pl-top"><h2 class="pl-big grow">${DAG[i]} <span class="pl-sub">${d.getDate()} ${MND[d.getMonth()]}</span></h2>
       ${t.total && dk <= today ? `<span class="date-chip">${t.done}/${t.total}</span>` : ""}</div>
-      <div class="rows">${its.map(it => { const e = planDay(dk).st[it.id]; return `<button class="row pl-nav${isDone(e) ? " done" : ""}${it.check ? "" : " quiet"}" data-action="${it.missed || !S.plan.items.some(x => x.id === it.id) ? "pl-skip" : "pl-edit"}" data-id="${esc(it.id)}" data-date="${dk}">
+      <div class="rows">${[...its.map(it => { const e = planDay(dk).st[it.id]; return [it.start, `<button class="row pl-nav${isDone(e) ? " done" : ""}${it.check ? "" : " quiet"}" data-action="pl-edit" data-id="${esc(it.id)}" data-date="${dk}">
         <span class="pl-time">${esc(it.start)}</span><span class="cat-dot" style="background:${swColor(PK[it.kind].c)}"></span>
-        <span class="row-main"><span class="row-title">${esc(it.title)}</span></span>${isDone(e) ? `<span class="pl-sub">✓</span>` : e?.s === "n" ? `<span class="pl-warn">×</span>` : ""}</button>`; }).join("") || `<div class="pl-sub" style="padding:10px 0">Vrij</div>`}</div>
-      <button class="ghost-add" data-action="pl-new" data-dow="${i + 1}">${IC.plus}<span>Blok toevoegen</span></button></section>`;
+        <span class="row-main"><span class="row-title">${esc(it.title)}</span></span>${isDone(e) ? `<span class="pl-sub">✓</span>` : e?.s === "n" ? `<span class="pl-warn">×</span>` : ""}</button>`]; }),
+      ...eventsOn(dk).map(e => [e.allDay ? "00:00" : evTime(e).slice(0, 5), `<div class="row quiet"><span class="pl-time">${e.allDay ? "" : esc(evTime(e).slice(0, 5))}</span><span class="cat-dot" style="background:${evColor(e)}"></span><span class="row-main"><span class="row-title">${esc(e.title)}</span></span></div>`]),
+      ...dayTasks(dk).map(x => [x.dueTime, `<button class="row pl-nav${x.status === "done" ? " done" : ""}" data-action="edit-task" data-id="${esc(x.id)}"><span class="pl-time">${esc(x.dueTime || "")}</span><span class="cat-dot" style="background:var(--text-3)"></span><span class="row-main"><span class="row-title">${esc(x.title)}</span></span>${x.status === "done" ? `<span class="pl-sub">✓</span>` : ""}</button>`])]
+        .sort((a, b) => (a[0] || "99").localeCompare(b[0] || "99")).map(x => x[1]).join("") || `<div class="pl-sub" style="padding:10px 0">Vrij</div>`}</div>
+      <button class="ghost-add" data-action="pl-new" data-dow="${i + 1}">${IC.plus}<span>Vast blok</span></button>
+      <button class="ghost-add" data-action="open-task-sheet" data-cat="personal" data-week="${UI.weekKey}" data-date="${dk}">${IC.plus}<span>Taak</span></button></section>`;
   }).join("")}</div>`;
-}
-function gymSession() {
-  const g = S.plan.gym;
-  if (g.some(s => s.id === UI.gymSid)) return g.find(s => s.id === UI.gymSid);
-  for (let i = 0; i < 7; i++) {
-    const dk = addDaysKey(todayKey(), i), st = planDay(dk).st;
-    const it = planItems(dk).find(x => x.kind === "gym" && x.gym && (i > 0 || !isDone(st[x.id])));
-    const s = it && g.find(x => x.id === it.gym);
-    if (s) return s;
-  }
-  return g[0];
-}
-function viewGym() {
-  if (!S.plan) return planSetupHTML();
-  if (!S.plan.gym.length) return `<div class="card"><div class="empty">Er staat nog geen gymschema in je plan.</div><button class="btn btn-primary" data-action="pl-session-new">Training toevoegen</button></div>`;
-  const s = gymSession(), dk = todayKey(), cur = planDay(dk).gym[s.id] || {};
-  return `<div class="chip-row" style="margin:10px 0 14px">${S.plan.gym.map(x => `<button class="chip" data-action="pl-gym" data-sid="${esc(x.id)}" aria-pressed="${x.id === s.id}">${esc(x.name)}</button>`).join("")}</div>
-  <div class="group-grid">${s.ex.map(ex => {
-    const last = lastSets(ex.id, dk), nx = nextWeight(ex, last), sets = cur[ex.id] || [];
-    const hint = !last ? "Eerste keer. Kies een gewicht waarbij je nog 2 herhalingen over hebt."
-      : `Vorige keer (${nlDate(last.dk)}): ${last.sets.map(x => (ex.unit === "kg" ? (x[0] != null ? nlNum(x[0]) + " kg × " : "") + x[1] : x[1] + " sec")).join(", ")}.${nx ? (nx.up ? ` Vandaag ${nlNum(nx.kg)} kg.` : ` Blijf op ${nlNum(nx.kg)} kg en doe meer herhalingen.`) : ""}`;
-    return `<section class="card"><div class="pl-top"><h2 class="pl-big grow">${esc(ex.name)}</h2><button class="btn-quiet" data-action="pl-ex" data-sid="${esc(s.id)}" data-id="${esc(ex.id)}">Wijzig</button></div>
-      <div class="pl-sub">${ex.sets} × ${ex.lo}–${ex.hi}${ex.unit === "sec" ? " sec" : ""}</div><div class="pl-sub" style="margin-top:4px">${hint}</div>
-      <div class="gym-sets"${ex.unit === "sec" ? ` style="grid-template-columns:48px 1fr"` : ""}>${Array.from({ length: ex.sets }, (_, i) => `<span>Set ${i + 1}</span>
-        ${ex.unit === "kg" ? `<input class="text-input" inputmode="decimal" aria-label="${esc(ex.name)} set ${i + 1} gewicht" placeholder="${nx ? nlNum(nx.kg) + " " : ""}kg" value="${sets[i]?.[0] != null ? nlNum(sets[i][0]) : ""}" data-set="${i}" data-f="0" data-ex="${esc(ex.id)}" data-sid="${esc(s.id)}">` : ""}
-        <input class="text-input" inputmode="numeric" aria-label="${esc(ex.name)} set ${i + 1} ${ex.unit === "sec" ? "seconden" : "herhalingen"}" placeholder="${ex.unit === "sec" ? "sec" : "herh."}" value="${sets[i]?.[1] != null ? nlNum(sets[i][1]) : ""}" data-set="${i}" data-f="1" data-ex="${esc(ex.id)}" data-sid="${esc(s.id)}">`).join("")}</div></section>`;
-  }).join("")}</div>
-  <button class="ghost-add" data-action="pl-ex" data-sid="${esc(s.id)}">${IC.plus}<span>Oefening toevoegen</span></button>
-  <button class="btn btn-primary" style="width:100%;margin-top:8px;min-height:48px" data-action="pl-gymdone" data-sid="${esc(s.id)}">Training klaar</button>`;
 }
 function viewProgress() {
   if (!S.plan) return planSetupHTML();
@@ -3469,12 +3432,8 @@ function checkinText(dk) {
   const top = planDay(addDaysKey(dk, -1)).top;
   if (top) lines.push(`Taak van vandaag (${top}): ${isDone(log.st.top) ? "ja" : "nee"}`);
   lines.push(`Slaap: ${log.sleep ? nlNum(log.sleep) + " uur" : "niet ingevuld"}`);
+  for (const x of dayTasks(dk)) lines.push(`Taak ${x.title}: ${x.status === "done" ? "ja" : "nee"}`);
   if (log.top) lines.push(`Taak voor morgen: ${log.top}`);
-  for (const [sid, exs] of Object.entries(log.gym)) {
-    const s = S.plan.gym.find(x => x.id === sid); if (!s) continue;
-    const parts = s.ex.map(ex => { const z = (exs[ex.id] || []).filter(x => x[1]); return z.length ? `${ex.name} ${z.map(x => (x[0] != null ? nlNum(x[0]) + "x" : "") + x[1]).join("/")}` : ""; }).filter(Boolean);
-    if (parts.length) lines.push(`${s.name}: ${parts.join("; ")}`);
-  }
   lines.push(`Week: ${S.plan.goals.map(g => `${g.label} ${goalText(g, goalScore(g, weekKeyOf(parseDateKey(dk))))}`).join(", ")}`);
   return lines.join("\n");
 }
@@ -3482,7 +3441,7 @@ function checkinText(dk) {
 const PLAN_SHEETS = {
   planimport(p) {
     return `<h2>Dit weekplan gebruiken?</h2>
-      <p class="pl-sub" style="margin-bottom:12px">${p.plan.items.length} blokken, ${p.plan.gym.length} gymtrainingen en ${p.plan.goals.length} weekdoelen. ${S.plan ? "Je huidige plan wordt vervangen. Wat je al hebt afgevinkt, blijft bewaard." : "Je oude taken en gewoontes blijven bewaard."}</p>
+      <p class="pl-sub" style="margin-bottom:12px">${p.plan.items.length} blokken en ${p.plan.goals.length} weekdoelen. ${S.plan ? "Je huidige plan wordt vervangen. Wat je al hebt afgevinkt, blijft bewaard." : "Je oude taken en gewoontes blijven bewaard."}</p>
       <div class="sheet-footer"><button class="btn btn-ghost" data-action="sheet-close">Annuleren</button><button class="btn btn-primary" data-action="pl-import">Gebruiken</button></div>`;
   },
   planpaste(p) {
@@ -3503,26 +3462,17 @@ const PLAN_SHEETS = {
       <div class="sheet-footer">${e ? `<button class="btn-quiet" data-action="pl-mark" data-s="">Wissen</button>` : ""}<button class="btn-danger" data-action="pl-mark" data-s="n">Opslaan als niet gedaan</button></div>`;
   },
   planitem(p) {
-    const d = p.draft;
+    const d = p.draft, once = !p.isNew && p.scope === "once";
     return `<h2>${p.isNew ? "Nieuw blok" : "Blok wijzigen"}</h2>
       <div class="field"><label>Naam</label><input class="text-input" type="text" maxlength="80" value="${esc(d.title)}" data-draft-field="title" data-autofocus></div>
       <div class="field"><label>Soort</label><div class="chip-row">${Object.entries(PK).map(([k, v]) => `<button class="chip" data-action="pl-kind" data-k="${k}" aria-pressed="${d.kind === k}">${v.l}</button>`).join("")}</div></div>
-      ${d.kind === "gym" && S.plan.gym.length ? `<div class="field"><label>Training</label><div class="chip-row">${S.plan.gym.map(s => `<button class="chip" data-action="pl-gsel" data-k="${esc(s.id)}" aria-pressed="${d.gym === s.id}">${esc(s.name)}</button>`).join("")}</div></div>` : ""}
-      <div class="field"><label>Dagen</label><div class="chip-row">${DAG2.map((n, i) => `<button class="chip" data-action="pl-dow" data-n="${i + 1}" aria-pressed="${d.days.includes(i + 1)}">${n}</button>`).join("")}</div></div>
+      ${p.isNew || p.once ? "" : `<div class="field"><label>Wijzigen voor</label><div class="chip-row"><button class="chip" data-action="pl-scope" data-k="once" aria-pressed="${once}">Alleen ${nlDate(p.date)}</button><button class="chip" data-action="pl-scope" data-k="all" aria-pressed="${!once}">Elke week</button></div></div>`}
+      ${once ? `<div class="field"><label>Op dag</label><div class="chip-row">${weekDates(weekKeyOf(parseDateKey(p.date))).map(dateKeyOf).map(k => `<button class="chip" data-action="pl-on" data-k="${k}" aria-pressed="${d.on === k}">${nlDate(k)}</button>`).join("")}</div></div>` : `<div class="field"><label>Dagen</label><div class="chip-row">${DAG2.map((n, i) => `<button class="chip" data-action="pl-dow" data-n="${i + 1}" aria-pressed="${d.days.includes(i + 1)}">${n}</button>`).join("")}</div></div>`}
       <div class="field" style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div><label class="pl-sub">Van</label><input class="text-input" type="time" value="${esc(d.start)}" data-draft-field="start" aria-label="Van"></div><div><label class="pl-sub">Tot</label><input class="text-input" type="time" value="${esc(d.end)}" data-draft-field="end" aria-label="Tot"></div></div>
       <div class="field"><label>Minimum op een zware dag</label><input class="text-input" type="text" maxlength="80" value="${esc(d.mini)}" data-draft-field="mini" placeholder="Bijv. 5 minuten"></div>
       <div class="field"><label>Meenemen</label><input class="text-input" type="text" maxlength="80" value="${esc(d.bring)}" data-draft-field="bring"></div>
       <div class="switch-row"><span class="lbl">Afvinken</span><button class="switch" role="switch" data-action="pl-chk" aria-checked="${d.check}" aria-pressed="${d.check}" aria-label="Afvinken"></button></div>
-      <div class="sheet-footer">${p.isNew ? "" : `<button class="btn-danger" data-action="pl-item-delete">${UI.confirm2 === "plitem" ? "Echt verwijderen?" : "Verwijderen"}</button>`}<button class="btn btn-primary" data-action="pl-item-save">Opslaan</button></div>
-      ${p.isNew ? "" : `<p class="hint">Dit geldt voor elke week.</p>`}`;
-  },
-  planex(p) {
-    const d = p.draft, n = (f, l) => `<div><label class="pl-sub">${l}</label><input class="text-input" inputmode="numeric" value="${esc(d[f])}" data-draft-field="${f}" aria-label="${l}"></div>`;
-    return `<h2>${p.id ? "Oefening wijzigen" : "Oefening toevoegen"}</h2>
-      <div class="field"><label>Naam</label><input class="text-input" type="text" maxlength="60" value="${esc(d.name)}" data-draft-field="name" data-autofocus></div>
-      <div class="field" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">${n("sets", "Sets")}${n("lo", "Minimaal")}${n("hi", "Maximaal")}</div>
-      <div class="field"><label>Tellen in</label><div class="chip-row"><button class="chip" data-action="pl-unit" data-k="kg" aria-pressed="${d.unit === "kg"}">Herhalingen</button><button class="chip" data-action="pl-unit" data-k="sec" aria-pressed="${d.unit === "sec"}">Seconden</button></div></div>
-      <div class="sheet-footer">${p.id ? `<button class="btn-danger" data-action="pl-ex-delete">${UI.confirm2 === "plex" ? "Echt verwijderen?" : "Verwijderen"}</button>` : ""}<button class="btn btn-primary" data-action="pl-ex-save">Opslaan</button></div>`;
+      <div class="sheet-footer">${p.isNew ? "" : `<button class="btn-danger" data-action="pl-item-delete">${UI.confirm2 === "plitem" ? (once ? "Echt laten vervallen?" : "Echt verwijderen?") : (once ? "Laten vervallen" : "Verwijderen")}</button>`}<button class="btn btn-primary" data-action="pl-item-save">Opslaan</button></div>`;
   },
 };
 const draftSet = (k, v) => { syncDraftInputs(); UI.sheet.params.draft[k] = v; renderSheet(); };
@@ -3560,14 +3510,6 @@ const PLAN_ACTIONS = {
     closeSheet();
   },
   "pl-focus"(el) { const it = planFind(el.dataset.id, todayKey()); UI.focusLabel = planDay(addDaysKey(todayKey(), -1)).top || it?.title || ""; UI.focusDur = 25; navTo("focus"); },
-  "pl-gym"(el) { UI.gymSid = el.dataset.sid; navTo("gym"); },
-  "pl-gymdone"(el) {
-    const dk = todayKey(), sid = el.dataset.sid, st = planDay(dk).st;
-    let it = planItems(dk).find(x => x.kind === "gym" && x.gym === sid) || planItems(dk).find(x => x.kind === "gym" && !st[x.id]);
-    if (!it) { const s = S.plan.gym.find(x => x.id === sid); it = normItem({ id: `x_${dk}_${sid}`.slice(0, 60), title: s.name, kind: "gym", gym: sid }); if (dispatch({ t: "plan.extra", date: dk, item: it }, { silent: true }) === false) return; }
-    if (dispatch({ t: "plan.log", date: dk, id: it.id, entry: planEntry(it, "y") }, { silent: true }) === false) return;
-    UI.gymSid = null; UI.planDate = null; navTo("today"); toast("Training opgeslagen");
-  },
   async "pl-copy"(el) {
     const text = checkinText(el.dataset.date);
     try { await navigator.clipboard.writeText(text); toast("Gekopieerd. Plak het in je gesprek met Claude."); }
@@ -3583,38 +3525,47 @@ const PLAN_ACTIONS = {
     openSheet("planimport", { plan });
   },
   "pl-import"() { const plan = UI.sheet.params.plan; if (dispatch({ t: "plan.set", plan }, { silent: true }) === false) return; UI.view = "today"; closeSheet(); toast("Je weekplan staat klaar"); },
-  "pl-empty"() { dispatch({ t: "plan.set", plan: { items: [], goals: [], gym: [], rules: [] } }, { silent: true }); navTo("week"); },
-  "pl-edit"(el) { const it = S.plan.items.find(i => i.id === el.dataset.id); if (it) openSheet("planitem", { draft: { ...it, days: [...it.days] } }); },
-  "pl-new"(el) { openSheet("planitem", { isNew: true, draft: { id: newId("pi"), title: "", kind: "other", days: [+el.dataset.dow], start: "", end: "", check: true, mini: "", bring: "", gym: "", from: todayKey() } }); },
-  "pl-kind"(el) { draftSet("kind", el.dataset.k); }, "pl-gsel"(el) { draftSet("gym", el.dataset.k); }, "pl-unit"(el) { draftSet("unit", el.dataset.k); },
+  "pl-empty"() { dispatch({ t: "plan.set", plan: { items: [], goals: [], rules: [] } }, { silent: true }); navTo("week"); },
+  "pl-edit"(el) {
+    const dk = el.dataset.date, it = planFind(el.dataset.id, dk); if (!it) return;
+    const once = !S.plan.items.some(x => x.id === it.id);
+    openSheet("planitem", { date: dk, once, scope: "once", draft: { ...it, days: [...it.days], on: dk } });
+  },
+  "pl-scope"(el) { syncDraftInputs(); UI.sheet.params.scope = el.dataset.k; UI.confirm2 = null; renderSheet(); },
+  "pl-on"(el) { draftSet("on", el.dataset.k); },
+  "pl-new"(el) { openSheet("planitem", { isNew: true, draft: { id: newId("pi"), title: "", kind: "other", days: [+el.dataset.dow], start: "", end: "", check: true, mini: "", bring: "", from: todayKey() } }); },
+  "pl-kind"(el) { draftSet("kind", el.dataset.k); },
   "pl-chk"() { draftSet("check", !UI.sheet.params.draft.check); },
   "pl-dow"(el) { const n = +el.dataset.n, d = UI.sheet.params.draft.days; draftSet("days", d.includes(n) ? d.filter(x => x !== n) : [...d, n]); },
   "pl-item-save"() {
     syncDraftInputs(); const d = UI.sheet.params.draft;
     if (!d.title.trim()) { toast("Geef het blok een naam."); return; }
-    if (!d.days.length) { toast("Kies minstens één dag."); return; }
+    const p = UI.sheet.params, once = !p.isNew && p.scope === "once";
+    if (!once && !d.days.length) { toast("Kies minstens één dag."); return; }
     if (d.start && d.end && d.end <= d.start) { toast("De eindtijd ligt voor de begintijd."); return; }
-    if (dispatch({ t: "plan.item", item: { ...d, title: d.title.trim() } }, { silent: true }) !== false) closeSheet();
+    const item = { ...d, title: d.title.trim() };
+    if (once) {
+      // a one-off copy replaces this occurrence; the weekly block itself stays as it is
+      const to = isDK(d.on) ? d.on : p.date, entry = planDay(p.date).st[d.id];
+      const x = normItem({ ...item, id: p.once ? d.id : `o_${p.date}_${d.id}`.slice(0, 60), days: [], from: "" });
+      if (d.missed) x.missed = d.missed;
+      const old = planDay(p.date).extra.find(e => e.id === d.id);
+      if (dispatch(p.once ? { t: "plan.extraDel", date: p.date, id: d.id } : { t: "plan.hide", date: p.date, id: d.id, on: true }, { silent: true }) === false) return;
+      dispatch({ t: "plan.extra", date: to, item: x }, { silent: true });
+      if (!p.once && entry) dispatch({ t: "plan.log", date: p.date, id: d.id, entry: null }, { silent: true });
+      if (entry && to <= todayKey()) dispatch({ t: "plan.log", date: to, id: x.id, entry: { ...entry, k: x.kind, m: entry.s === "m" ? 10 : itemMinutes(x) } }, { silent: true });
+      if (old?.missed && to !== p.date) { const m = planDay(old.missed).st; for (const [id, e] of Object.entries(m)) if (e.to === p.date && d.id === `x_${old.missed}_${id}`.slice(0, 60)) dispatch({ t: "plan.log", date: old.missed, id, entry: { ...e, to } }, { silent: true }); }
+    } else if (dispatch({ t: "plan.item", item }, { silent: true }) === false) return;
+    closeSheet();
   },
   "pl-item-delete"() {
     if (UI.confirm2 !== "plitem") { UI.confirm2 = "plitem"; syncDraftInputs(); renderSheet(); return; }
-    UI.confirm2 = null; dispatch({ t: "plan.itemDel", id: UI.sheet.params.draft.id }, { silent: true }); closeSheet();
-  },
-  "pl-session-new"() { dispatch({ t: "plan.gym", gym: [{ id: "A", name: "Gym A", ex: [] }] }); },
-  "pl-ex"(el) {
-    const s = S.plan.gym.find(x => x.id === el.dataset.sid), e = s?.ex.find(x => x.id === el.dataset.id); if (!s) return;
-    openSheet("planex", { sid: s.id, id: e?.id || "", draft: e ? { ...e } : { name: "", sets: 3, lo: 8, hi: 12, unit: "kg" } });
-  },
-  "pl-ex-save"() {
-    syncDraftInputs(); const p = UI.sheet.params, d = p.draft;
-    if (!d.name.trim()) { toast("Geef de oefening een naam."); return; }
-    const ex = { ...d, id: p.id || newId("ex"), name: d.name.trim() };
-    if (dispatch({ t: "plan.gym", gym: S.plan.gym.map(s => s.id !== p.sid ? s : { ...s, ex: p.id ? s.ex.map(x => x.id === p.id ? ex : x) : [...s.ex, ex] }) }, { silent: true }) !== false) closeSheet();
-  },
-  "pl-ex-delete"() {
-    if (UI.confirm2 !== "plex") { UI.confirm2 = "plex"; syncDraftInputs(); renderSheet(); return; }
-    UI.confirm2 = null; const p = UI.sheet.params;
-    dispatch({ t: "plan.gym", gym: S.plan.gym.map(s => s.id !== p.sid ? s : { ...s, ex: s.ex.filter(x => x.id !== p.id) }) }, { silent: true }); closeSheet();
+    UI.confirm2 = null;
+    const p = UI.sheet.params, id = p.draft.id;
+    if (p.once) dispatch({ t: "plan.extraDel", date: p.date, id }, { silent: true });
+    else if (p.scope === "once") { dispatch({ t: "plan.log", date: p.date, id, entry: null }, { silent: true }); dispatch({ t: "plan.hide", date: p.date, id, on: true }, { silent: true }); }
+    else dispatch({ t: "plan.itemDel", id }, { silent: true });
+    closeSheet();
   },
 };
 PLAN_SHEETS.plancopy = (p) => `<h2>Kopieer je check-in</h2><textarea class="text-input" rows="10" readonly id="export-json">${esc(p.text)}</textarea>
@@ -3622,21 +3573,9 @@ PLAN_SHEETS.plancopy = (p) => `<h2>Kopieer je check-in</h2><textarea class="text
 document.addEventListener("change", (e) => {
   const el = e.target;
   if (el.matches("[data-pl-top]")) dispatch({ t: "plan.day", date: el.dataset.plTop, patch: { top: el.value.trim() } }, { silent: true });
-  else if (el.matches("[data-set]")) {
-    const { sid, ex: eid } = el.dataset, i = +el.dataset.set, dk = todayKey();
-    const ex = S.plan?.gym.find(s => s.id === sid)?.ex.find(x => x.id === eid); if (!ex) return;
-    const sets = Array.from({ length: ex.sets }, (_, j) => [...(planDay(dk).gym[sid]?.[eid]?.[j] || [null, null])]);
-    sets[i][+el.dataset.f] = numOrNull(el.value.trim());
-    if (el.value.trim() && sets[i][+el.dataset.f] === null) { el.value = ""; toast("Vul een getal in."); }
-    if (ex.unit === "kg" && sets[i][1] && sets[i][0] === null) {
-      const kg = (i > 0 ? sets[i - 1][0] : null) ?? nextWeight(ex, lastSets(eid, dk))?.kg ?? null; // assume the shown or previous weight
-      if (kg !== null) { sets[i][0] = kg; const k = el.parentElement.querySelector(`[data-set="${i}"][data-f="0"]`); if (k) k.value = nlNum(kg); }
-    }
-    dispatch({ t: "plan.sets", date: dk, sid, eid, sets }, { silent: true });
-  }
 });
 
-const VIEWS = { today: viewToday, week: viewWeek, gym: viewGym, progress: viewProgress, more: viewMore, home: viewHome, planner: viewPlanner, calendar: viewCalendar, focus: viewFocus, habits: viewHabits };
+const VIEWS = { today: viewToday, week: viewWeek, progress: viewProgress, more: viewMore, home: viewHome, planner: viewPlanner, calendar: viewCalendar, focus: viewFocus, habits: viewHabits };
 /* ============================================================
    sheets
    ============================================================ */
@@ -3649,37 +3588,37 @@ const SHEETS = {
     const groups = (d.category === "study" || d.category === "work") ? activeGroups(d.category) : [];
     const movesTo = d.dueDate && weekKeyOf(parseDateKey(d.dueDate)) !== wk ? weekKeyOf(parseDateKey(d.dueDate)) : null;
     const tpl = isEdit && p.templateId ? findById(S.recurringTemplates, p.templateId) : null;
-    return `<h2>${isEdit ? "Edit task" : "New task"}</h2>
-    <div class="field"><input class="text-input" type="text" placeholder="What needs to be done?" value="${esc(d.title)}" data-draft-field="title" data-autofocus aria-label="Task title"></div>
-    ${p.lockCategory ? "" : `<div class="field"><label>Category</label><div class="chip-row">${CATS.map(c =>
+    return `<h2>${isEdit ? "Taak wijzigen" : "Nieuwe taak"}</h2>
+    <div class="field"><input class="text-input" type="text" placeholder="Wat moet er gebeuren?" value="${esc(d.title)}" data-draft-field="title" data-autofocus aria-label="Naam van de taak"></div>
+    ${p.lockCategory ? "" : `<div class="field"><label>Soort</label><div class="chip-row">${CATS.map(c =>
       `<button class="chip" data-action="ts-cat" data-cat="${c}" aria-pressed="${d.category === c}"><span class="cdot" style="background:${catColor(c)}"></span>${CAT_LABEL[c]}</button>`).join("")}</div></div>`}
-    ${groups.length ? `<div class="field"><label>${d.category === "study" ? "Course" : "Project"}</label><div class="chip-row">
+    ${groups.length ? `<div class="field"><label>${d.category === "study" ? "Vak" : "Project"}</label><div class="chip-row">
       ${groups.map(c => `<button class="chip" data-action="ts-course" data-id="${esc(c.id)}" aria-pressed="${d.courseId === c.id}"><span class="cdot" style="background:${swColor(c.colorIndex)}"></span>${esc(c.name)}</button>`).join("")}
-      <button class="chip" data-action="ts-course" data-id="" aria-pressed="${!d.courseId}">None</button>
+      <button class="chip" data-action="ts-course" data-id="" aria-pressed="${!d.courseId}">Geen</button>
     </div></div>` : ""}
-    ${d.repeat ? "" : `<div class="field"><label>When — week ${parseWeekKey(wk).week}</label><div class="chip-row">
+    ${d.repeat ? "" : `<div class="field"><label>Wanneer, week ${parseWeekKey(wk).week}</label><div class="chip-row">
       ${weekDates(wk).map(day => { const dk = dateKeyOf(day); return `<button class="chip" data-action="ts-day" data-date="${dk}" aria-pressed="${d.dueDate === dk}">${DAY3[isoDow(day)]} <small>${day.getDate()}</small></button>`; }).join("")}
-      <button class="chip" data-action="ts-day" data-date="" aria-pressed="${!d.dueDate}">No day</button>
+      <button class="chip" data-action="ts-day" data-date="" aria-pressed="${!d.dueDate}">Geen dag</button>
     </div>
-    <input class="text-input" type="date" style="margin-top:9px" value="${esc(d.dueDate || "")}" data-ts-date aria-label="Or pick a date">
+    <input class="text-input" type="date" style="margin-top:9px" value="${esc(d.dueDate || "")}" data-ts-date aria-label="Of kies een datum">
     ${d.dueDate ? `<div style="display:flex;align-items:center;gap:10px;margin-top:9px">
-      <label style="font-size:12px;font-weight:600;color:var(--text-2)">Time</label>
-      <input class="text-input" type="time" style="flex:1" value="${esc(d.dueTime || "")}" data-ts-time aria-label="Time (optional)">
-      ${d.dueTime ? `<button type="button" class="btn-quiet" data-action="ts-clear-time">Clear</button>` : ""}
+      <label style="font-size:12px;font-weight:600;color:var(--text-2)">Tijd</label>
+      <input class="text-input" type="time" style="flex:1" value="${esc(d.dueTime || "")}" data-ts-time aria-label="Tijd">
+      ${d.dueTime ? `<button type="button" class="btn-quiet" data-action="ts-clear-time">Wissen</button>` : ""}
     </div>` : ""}
-    ${movesTo ? `<div class="hint">This date is in week ${parseWeekKey(movesTo).week} — the task will move there.</div>` : ""}
+    ${movesTo ? `<div class="hint">Deze datum valt in week ${parseWeekKey(movesTo).week}. De taak gaat daarheen.</div>` : ""}
     </div>`}
-    <div class="switch-row"><span><span class="lbl">Deadline</span><br><span class="sub">Marked with ◆ and tracked on Home</span></span>
+    <div class="switch-row"><span><span class="lbl">Deadline</span><br><span class="sub">Krijgt een ◆</span></span>
       <button class="switch" data-action="ts-deadline" role="switch" aria-checked="${d.isDeadline}" aria-pressed="${d.isDeadline}" aria-label="Deadline"></button></div>
-    ${!isEdit ? `<div class="switch-row"><span><span class="lbl">Repeats weekly</span><br><span class="sub">Appears in every week from week ${parseWeekKey(wk).week}</span></span>
-      <button class="switch" data-action="ts-repeat" role="switch" aria-checked="${!!d.repeat}" aria-pressed="${!!d.repeat}" aria-label="Repeats weekly"></button></div>` : ""}
-    ${tpl && !tpl.archived ? `<div class="switch-row"><span><span class="lbl">Repeats weekly</span><br><span class="sub">Editing changes only this week’s copy</span></span>
-      <button class="btn-quiet" data-action="ts-stop-repeat" data-id="${esc(tpl.id)}">Stop repeating</button></div>` : ""}
-    <div class="field" style="margin-top:10px"><textarea class="text-input" rows="2" placeholder="Notes (optional)" data-draft-field="notes">\n${esc(d.notes)}</textarea></div>
-    <div class="field"><label>Images</label>${attRowSheetHTML(d.images)}</div>
+    ${!isEdit ? `<div class="switch-row"><span><span class="lbl">Elke week</span><br><span class="sub">Komt terug vanaf week ${parseWeekKey(wk).week}</span></span>
+      <button class="switch" data-action="ts-repeat" role="switch" aria-checked="${!!d.repeat}" aria-pressed="${!!d.repeat}" aria-label="Elke week"></button></div>` : ""}
+    ${tpl && !tpl.archived ? `<div class="switch-row"><span><span class="lbl">Elke week</span><br><span class="sub">Je wijzigt alleen deze week</span></span>
+      <button class="btn-quiet" data-action="ts-stop-repeat" data-id="${esc(tpl.id)}">Niet meer herhalen</button></div>` : ""}
+    <div class="field" style="margin-top:10px"><textarea class="text-input" rows="2" placeholder="Notitie" data-draft-field="notes">\n${esc(d.notes)}</textarea></div>
+    <div class="field"><label>Afbeeldingen</label>${attRowSheetHTML(d.images)}</div>
     <div class="sheet-footer">
-      ${isEdit ? `<button class="btn-danger" data-action="ts-delete" data-id="${esc(p.id)}">Delete</button>` : ""}
-      <button class="btn btn-primary" data-action="ts-save">${isEdit ? "Save" : "Add task"}</button>
+      ${isEdit ? `<button class="btn-danger" data-action="ts-delete" data-id="${esc(p.id)}">Verwijderen</button>` : ""}
+      <button class="btn btn-primary" data-action="ts-save">${isEdit ? "Opslaan" : "Toevoegen"}</button>
     </div>`;
   },
   image(p) {
@@ -3786,30 +3725,30 @@ const SHEETS = {
     const connected = mode === "github";
     const tokenSet = !!ghToken();
     const status = connected
-      ? "Connected — this device reads and saves the shared planner."
+      ? "Verbonden. Dit apparaat leest en bewaart je planner."
       : tokenSet
-        ? "A sync code is saved here but isn’t working right now."
-        : "Paste your sync code once and this device joins the shared planner.";
-    return `<h2>Sync &amp; calendars</h2>
+        ? "Er staat een synccode, maar die werkt nu niet."
+        : "Plak je synccode één keer, dan deelt dit apparaat dezelfde planner.";
+    return `<h2>Synchronisatie en agenda’s</h2>
     <p class="hint" style="margin:0 0 12px">${status}</p>
-    ${tokenSet ? "" : `<p class="hint" style="margin:0 0 12px">To make a code: github.com → Settings → Developer settings → Personal access tokens → <b>Fine-grained tokens</b> → Generate. Repository access: only <b>weekwise-data</b>. Permissions: <b>Contents — Read and write</b>. Copy the code that starts with “github_pat_”.</p>`}
-    <div class="field"><label>Sync code</label><input class="text-input" type="password" placeholder="github_pat_…" data-draft-field="token" autocomplete="off" data-autofocus></div>
+    ${tokenSet ? "" : `<p class="hint" style="margin:0 0 12px">Zo maak je een code: github.com → Settings → Developer settings → Personal access tokens → <b>Fine-grained tokens</b> → Generate. Toegang: alleen <b>weekwise-data</b>. Rechten: <b>Contents — Read and write</b>. Kopieer de code die begint met “github_pat_”.</p>`}
+    <div class="field"><label>Synccode</label><input class="text-input" type="password" placeholder="github_pat_…" data-draft-field="token" autocomplete="off" data-autofocus></div>
     <div class="sheet-footer" style="margin-top:6px">
-      ${tokenSet ? `<button class="btn-danger" data-action="sync-disconnect">Disconnect</button>` : ""}
-      <button class="btn btn-primary" data-action="sync-connect">Connect</button>
+      ${tokenSet ? `<button class="btn-danger" data-action="sync-disconnect">Loskoppelen</button>` : ""}
+      <button class="btn btn-primary" data-action="sync-connect">Verbinden</button>
     </div>
-    ${connected ? `<div class="field" style="margin-top:20px"><label>Calendar feeds — Outlook, TU Delft…</label>
-      <div id="feeds-list" class="hint" style="margin:0 0 10px">Loading…</div>
-      <input class="text-input" type="text" placeholder="Name (e.g. TU Delft)" data-draft-field="feedName" style="margin-bottom:8px">
-      <input class="text-input" type="url" placeholder="iCal / ICS link (https://…)" data-draft-field="feedUrl">
-      <div class="sheet-footer" style="margin-top:8px"><button class="btn btn-ghost" data-action="cal-feed-add">Add calendar</button></div>
-      <p class="hint">Events refresh automatically a few times a day. In Outlook: Settings → Calendar → Shared calendars → Publish a calendar → copy the ICS link. In TU Delft MyTimetable: Connect calendar → iCal.</p>
+    ${connected ? `<div class="field" style="margin-top:20px"><label>Agenda’s, zoals Outlook en TU Delft</label>
+      <div id="feeds-list" class="hint" style="margin:0 0 10px">Laden…</div>
+      <input class="text-input" type="text" placeholder="Naam, bijv. TU Delft" data-draft-field="feedName" style="margin-bottom:8px">
+      <input class="text-input" type="url" placeholder="iCal-link (https://…)" data-draft-field="feedUrl">
+      <div class="sheet-footer" style="margin-top:8px"><button class="btn btn-ghost" data-action="cal-feed-add">Agenda toevoegen</button></div>
+      <p class="hint">De agenda ververst een paar keer per dag. In Outlook: Settings → Calendar → Shared calendars → Publish a calendar → copy the ICS link. In TU Delft MyTimetable: Connect calendar → iCal.</p>
     </div>` : ""}
-    <div class="field" style="margin-top:20px"><label>Restore from a backup</label>
-      <textarea class="text-input" rows="3" placeholder="Paste a MasterChen backup (JSON) here…" data-draft-field="importJson"></textarea>
+    <div class="field" style="margin-top:20px"><label>Back-up terugzetten</label>
+      <textarea class="text-input" rows="3" placeholder="Plak hier je back-up…" data-draft-field="importJson"></textarea>
       <div class="sheet-footer" style="margin-top:8px">
-        <button class="btn btn-ghost" data-action="open-export">Show my backup</button>
-        <button class="btn btn-ghost" data-action="sync-import">${p.confirmImport ? "Replace current data?" : "Import"}</button>
+        <button class="btn btn-ghost" data-action="open-export">Mijn back-up tonen</button>
+        <button class="btn btn-ghost" data-action="sync-import">${p.confirmImport ? "Huidige gegevens vervangen?" : "Importeren"}</button>
       </div>
     </div>`;
   },
@@ -3983,7 +3922,7 @@ const ACTIONS = {
     const skipWeek = t.templateId ? (m ? m[1] : t.weekKey) : null;
     dispatch({ t: "task.delete", id: t.id, templateId: t.templateId, weekKey: skipWeek }, { silent: true });
     closeSheet();
-    toast("Task deleted", { label: "Undo", fn: () => {
+    toast("Taak verwijderd", { label: "Terugzetten", fn: () => {
       dispatch({ t: "task.upsert", task: copy }, { silent: true });
       if (copy.templateId) {
         const r = findById(S.recurringTemplates, copy.templateId);
@@ -4431,7 +4370,18 @@ document.addEventListener("submit", (e) => {
   const form = e.target.closest("[data-form]");
   if (!form) return;
   e.preventDefault();
-  if (form.dataset.form === "quick-add") {
+  if (form.dataset.form === "pl-task") {
+    let title = form.querySelector("input").value.trim();
+    const m = /(?:^|\s)(\d{1,2}):(\d{2})(?=\s|$)/.exec(title), hm = m && `${m[1].padStart(2, "0")}:${m[2]}`;
+    let dueTime = "";
+    if (isHM(hm)) { dueTime = hm; title = title.replace(m[0], " ").replace(/\s+(om|at)\s*$/i, "").replace(/\s+/g, " ").trim(); }
+    if (!title) return;
+    const dk = form.dataset.date;
+    const task = { id: newId("t"), title, category: "personal", courseId: null, label: null, weekKey: weekKeyOf(parseDateKey(dk)), dueDate: dk,
+      isDeadline: false, status: "open", doneAt: null, notes: "", templateId: null, sortOrder: nextSortOrder(S.tasks), createdAt: nowIso(), updatedAt: nowIso() };
+    if (dueTime) task.dueTime = dueTime;
+    if (dispatch({ t: "task.upsert", task }) !== false) document.querySelector('[data-draft-id="pl-task"]')?.focus();
+  } else if (form.dataset.form === "quick-add") {
     const input = form.querySelector("input[type=text]");
     const title = input.value.trim();
     if (!title) return;
@@ -4608,7 +4558,7 @@ document.getElementById("save-chip").addEventListener("click", () => {
 /* router */
 let suppressHashRender = false;
 function parseHash() {
-  const m = /^#\/(today|week|gym|progress|more|home|planner|calendar|focus|habits)(?:\/(study|work|personal))?/.exec(location.hash);
+  const m = /^#\/(today|week|progress|more|home|planner|calendar|focus|habits)(?:\/(study|work|personal))?/.exec(location.hash);
   if (!m) return;
   UI.view = m[1];
   if (m[1] === "planner" && m[2]) UI.plannerTab = m[2];
