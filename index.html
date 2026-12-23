@@ -586,6 +586,8 @@ textarea.text-input { resize: vertical; min-height: 70px; line-height: 1.5; }
 .pl-blank { width: 24px; height: 24px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; }
 .row.now { background: var(--surface-2); padding-inline: 8px; margin-inline: -8px; }
 .row.quiet .row-title { color: var(--text-2); font-weight: 400; }
+.pl-checks { display: grid; gap: 12px; margin: 10px 0 20px; align-items: start; }
+@media (min-width: 900px) { .pl-checks { grid-template-columns: 1fr 1fr; gap: 22px; } }
 .pl-warn { color: var(--danger); font-weight: 600; }
 .pl-no { width: 24px; height: 24px; border-radius: 7px; background: var(--danger-soft); color: var(--danger); display: inline-flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; position: relative; }
 .pl-no::after { content: ""; position: absolute; inset: -10px; }
@@ -3172,7 +3174,9 @@ function normPlanLog(l) {
     n.hide = (Array.isArray(v.hide) ? v.hide : []).filter(okKey);
     if (Number(v.sleep) > 0) n.sleep = Math.min(16, Number(v.sleep));
     if (v.top) n.top = String(v.top).slice(0, 120);
-    if (Object.keys(n.st).length || n.extra.length || n.hide.length || n.sleep || n.top) out[dk] = n;
+    if (v.am) n.am = 1;
+    if (v.pm) n.pm = 1;
+    if (Object.keys(n.st).length || n.extra.length || n.hide.length || n.sleep || n.top || n.am || n.pm) out[dk] = n;
   }
   return out;
 }
@@ -3198,7 +3202,7 @@ function applyPlanOp(op) {
     case "plan.extra": { const d = planDayRW(op.date); d.extra = d.extra.filter(x => x.id !== op.item.id); d.extra.push({ ...op.item }); return true; }
     case "plan.extraDel": { const d = planDayRW(op.date); d.extra = d.extra.filter(x => x.id !== op.id); delete d.st[op.id]; return true; }
     case "plan.hide": { const d = planDayRW(op.date); d.hide = d.hide.filter(x => x !== op.id); if (op.on) d.hide.push(op.id); return true; }
-    case "plan.day": { const d = planDayRW(op.date); for (const k of ["sleep", "top"]) if (k in op.patch) { if (op.patch[k]) d[k] = op.patch[k]; else delete d[k]; } return true; }
+    case "plan.day": { const d = planDayRW(op.date); for (const k of ["sleep", "top", "am", "pm"]) if (k in op.patch) { if (op.patch[k]) d[k] = op.patch[k]; else delete d[k]; } return true; }
   }
 }
 
@@ -3302,7 +3306,8 @@ function nextUpText(dk) {
   return cur ? `Nu: ${cur.title}` : next ? `Straks: ${next.title} om ${next.start}` : "Klaar voor vandaag, goed bezig";
 }
 function goalsHTML(wk) {
-  return S.plan.goals.map(g => {
+  const ck = weekDates(wk).reduce((n, d) => n + (planDay(dateKeyOf(d)).am ? 1 : 0) + (planDay(dateKeyOf(d)).pm ? 1 : 0), 0);
+  return `<div class="pl-goal"><div class="top"><span>Ochtend- en avondcheck</span><span>${ck} van 14</span></div><div class="goal-segs">${Array.from({ length: 14 }, (_, i) => `<i class="${i < ck ? "on" : ""}"></i>`).join("")}</div></div>` + S.plan.goals.map(g => {
     const n = goalScore(g, wk), unit = g.unit === "min" ? 60 : 1, seg = Math.ceil(g.target / unit);
     return `<div class="pl-goal"><div class="top"><span>${esc(g.label)}</span><span>${goalText(g, n)}</span></div>
       ${seg <= 14 ? `<div class="goal-segs">${Array.from({ length: seg }, (_, i) => `<i class="${i < Math.floor(n / unit) ? "on" : ""}"></i>`).join("")}</div>`
@@ -3314,6 +3319,30 @@ function planSetupHTML() {
     <p class="pl-sub" style="margin:6px 0 14px">Open je persoonlijke planlink, plak je plan of begin leeg. Je plan staat in je eigen gegevens en niet in de openbare code.</p>
     <div class="chip-row"><button class="btn btn-primary" data-action="pl-paste">Plan plakken</button>
     <button class="btn btn-ghost" data-action="pl-empty">Leeg beginnen</button></div></div>`;
+}
+
+/* ---- the two fixed checks of the day ---- */
+function checksHTML(dk) {
+  const log = planDay(dk), yk = addDaysKey(dk, -1), its = planItems(dk);
+  const active = dk < todayKey() ? "" : new Date().getHours() < 14 ? "am" : "pm";
+  const box = (k, title, when, body) => {
+    const done = !!log[k], open = UI.checkOpen ? UI.checkOpen === k + dk : !done && active === k;
+    return `<section class="card"><button class="pl-top pl-nav" data-action="pl-checkopen" data-k="${k + dk}" data-open="${open}" aria-expanded="${open}">
+      <span class="pl-big grow">${title}</span><span class="${!done && dk < todayKey() ? "pl-warn" : "pl-sub"}">${done ? "✓ Klaar" : dk < todayKey() ? "Gemist" : when}</span></button>
+      ${open ? `<div style="margin-top:12px">${body}<button class="btn ${done ? "btn-ghost" : "btn-primary"}" style="width:100%" data-action="pl-checkdone" data-k="${k}" data-date="${dk}">${done ? "Toch niet klaar" : `${title} klaar`}</button></div>` : ""}</section>`;
+  };
+  const bring = its.filter(i => i.bring && !log.st[i.id]).map(i => i.bring), todo = its.filter(i => i.check && !log.st[i.id]);
+  const plan = its.filter(i => i.check).map(i => `${i.start ? i.start + " " : ""}${i.title}`);
+  return `<div class="pl-checks">
+    ${box("am", "Ochtendcheck", "Bij het opstaan", `
+      <div class="switch-row"><span class="lbl">Slaap afgelopen nacht</span><div class="stepper"><button type="button" data-action="pl-sleep" data-d="-0.5" data-date="${dk}" aria-label="Minder slaap">−</button><span class="val">${log.sleep ? nlNum(log.sleep) + " uur" : "–"}</span><button type="button" data-action="pl-sleep" data-d="0.5" data-date="${dk}" aria-label="Meer slaap">+</button></div></div>
+      <div class="field" style="margin:12px 0"><label for="pl-top-am">Je ene taak voor vandaag</label><input id="pl-top-am" class="text-input" type="text" maxlength="120" value="${esc(planDay(yk).top || "")}" data-pl-top="${yk}" placeholder="Bijv. opgave 3 tot en met 6"></div>
+      <p class="pl-sub" style="margin-bottom:12px">Vandaag: ${esc(plan.join(", ")) || "niets gepland"}.${bring.length ? `<br><b>Meenemen: ${esc(bring.join(", "))}</b>` : ""}</p>`)}
+    ${box("pm", "Avondcheck", "Rond 21:30", `
+      <p class="pl-sub${todo.length ? " pl-warn" : ""}">${todo.length ? `Nog open: ${esc(todo.map(i => i.title).join(", "))}. Vink af of geef een reden.` : "Alles is ingevuld."}</p>
+      <div class="field" style="margin:12px 0"><label for="pl-top-in">Je ene taak voor morgen</label><input id="pl-top-in" class="text-input" type="text" maxlength="120" value="${esc(log.top || "")}" data-pl-top="${dk}" placeholder="Bijv. opgave 3 tot en met 6"></div>
+      <button class="btn btn-ghost" style="width:100%;margin-bottom:8px" data-action="pl-copy" data-date="${dk}">Kopieer check-in voor Claude</button>`)}
+  </div>`;
 }
 
 /* ---- views ---- */
@@ -3332,6 +3361,7 @@ function viewToday() {
       ${dk === today ? "" : `<button class="today-btn" data-action="pl-now">Vandaag</button>`}
       <button class="icon-btn" data-action="pl-day" data-d="1" aria-label="Volgende dag">${IC.right}</button></div>
   ${yOpen ? `<div class="banner banner-warn"><span>Gisteren staan nog ${yOpen} dingen open.</span><span class="spacer"></span><button data-action="pl-day" data-d="-1">Invullen</button></div>` : ""}
+  ${dk > today ? "" : checksHTML(dk)}
   <div class="home-grid"><div class="home-col">
     <div class="card pl-top"><div class="pl-count">${t.done}/${t.total}</div>
       <div class="grow"><div class="pl-big">${!t.total ? "Niets af te vinken" : t.done === t.total ? "Alles gedaan" : `Nog ${t.total - t.done} te gaan`}</div>
@@ -3349,14 +3379,7 @@ function viewToday() {
       <form class="quick-add" data-form="pl-task" data-date="${dk}" style="margin-top:8px"><input type="text" data-draft-id="pl-task" maxlength="200" placeholder="14:30 Kapper bellen" aria-label="Taak toevoegen"><button class="icon-btn" aria-label="Toevoegen">${IC.plus}</button></form>
     </div>
   </div><div class="home-col">
-    ${dk > today ? "" : `<div class="section-label">Avondcheck-in</div>
-    <div class="card">
-      <div class="switch-row"><span class="lbl">Slaap afgelopen nacht</span><div class="stepper"><button type="button" data-action="pl-sleep" data-d="-0.5" data-date="${dk}" aria-label="Minder">−</button><span class="val">${log.sleep ? nlNum(log.sleep) + " uur" : "–"}</span><button type="button" data-action="pl-sleep" data-d="0.5" data-date="${dk}" aria-label="Meer">+</button></div></div>
-      <div class="field" style="margin:12px 0"><label for="pl-top-in">Je ene taak voor morgen</label>
-        <input id="pl-top-in" class="text-input" type="text" maxlength="120" value="${esc(log.top || "")}" data-pl-top="${dk}" placeholder="Bijv. opgave 3 tot en met 6"></div>
-      <button class="btn btn-primary" style="width:100%" data-action="pl-copy" data-date="${dk}">Kopieer check-in voor Claude</button>
-    </div>`}
-    <div class="section-label">Deze week</div><div class="card">${goalsHTML(weekKeyOf(d)) || `<div class="pl-sub">Geen weekdoelen ingesteld.</div>`}</div>
+    <div class="section-label">Deze week</div><div class="card">${goalsHTML(weekKeyOf(d))}</div>
   </div></div>`;
 }
 function viewWeek() {
@@ -3384,7 +3407,7 @@ function viewProgress() {
   const sl = Array.from({ length: 7 }, (_, i) => planDay(addDaysKey(today, -i)).sleep).filter(Boolean);
   const warn = [...new Set(S.plan.items.filter(i => i.check).map(i => i.kind))].filter(k => missedLastTime(k, today));
   return `<div class="home-grid"><div class="home-col">
-    <div class="section-label">Deze week</div><div class="card">${goalsHTML(cw) || `<div class="pl-sub">Geen weekdoelen ingesteld.</div>`}</div>
+    <div class="section-label">Deze week</div><div class="card">${goalsHTML(cw)}</div>
     ${warn.length ? `<div class="banner banner-warn"><span>Vorige keer overgeslagen: ${warn.map(k => PK[k].l.toLowerCase()).join(", ")}. Niet nog een keer.</span></div>` : ""}
     <div class="ring-cards" style="grid-template-columns:1fr 1fr;margin-top:14px">
       <div class="ring-card"><span class="focus-stat">${fullDayStreak()}</span><span class="lbl">volledige dagen op rij</span></div>
@@ -3431,6 +3454,7 @@ function checkinText(dk) {
   }
   const top = planDay(addDaysKey(dk, -1)).top;
   if (top) lines.push(`Taak van vandaag (${top}): ${isDone(log.st.top) ? "ja" : "nee"}`);
+  lines.push(`Ochtendcheck: ${log.am ? "ja" : "nee"}`, `Avondcheck: ${log.pm ? "ja" : "nee"}`);
   lines.push(`Slaap: ${log.sleep ? nlNum(log.sleep) + " uur" : "niet ingevuld"}`);
   for (const x of dayTasks(dk)) lines.push(`Taak ${x.title}: ${x.status === "done" ? "ja" : "nee"}`);
   if (log.top) lines.push(`Taak voor morgen: ${log.top}`);
@@ -3477,13 +3501,20 @@ const PLAN_SHEETS = {
 };
 const draftSet = (k, v) => { syncDraftInputs(); UI.sheet.params.draft[k] = v; renderSheet(); };
 const PLAN_ACTIONS = {
-  "pl-day"(el) { UI.planDate = addDaysKey(isDK(UI.planDate) ? UI.planDate : todayKey(), +el.dataset.d); if (UI.planDate > addDaysKey(todayKey(), 7)) UI.planDate = addDaysKey(todayKey(), 7); render(); },
-  "pl-now"() { UI.planDate = null; render(); },
+  "pl-day"(el) { UI.checkOpen = null; UI.planDate = addDaysKey(isDK(UI.planDate) ? UI.planDate : todayKey(), +el.dataset.d); if (UI.planDate > addDaysKey(todayKey(), 7)) UI.planDate = addDaysKey(todayKey(), 7); render(); },
+  "pl-now"() { UI.planDate = null; UI.checkOpen = null; render(); },
   "pl-check"(el) {
     const dk = el.dataset.date, it = planFind(el.dataset.id, dk); if (!it || dk > todayKey()) return;
     dispatch({ t: "plan.log", date: dk, id: it.id, entry: isDone(planDay(dk).st[it.id]) ? null : planEntry(it, "y") });
   },
   "pl-top"(el) { const dk = el.dataset.date; dispatch({ t: "plan.log", date: dk, id: "top", entry: isDone(planDay(dk).st.top) ? null : { s: "y", k: "top", m: 0 } }); },
+  "pl-checkopen"(el) { UI.checkOpen = el.dataset.open === "true" ? "none" : el.dataset.k; render(); },
+  "pl-checkdone"(el) {
+    const { k, date } = el.dataset, on = !planDay(date)[k];
+    if (dispatch({ t: "plan.day", date, patch: { [k]: on ? 1 : 0 } }, { silent: true }) === false) return;
+    UI.checkOpen = null; render();
+    if (on) toast(k === "am" ? "Ochtendcheck klaar. Succes vandaag." : "Avondcheck klaar. Slaap lekker.");
+  },
   "pl-sleep"(el) { const dk = el.dataset.date, v = planDay(dk).sleep; dispatch({ t: "plan.day", date: dk, patch: { sleep: v ? Math.max(0.5, Math.min(16, v + +el.dataset.d)) : 7.5 } }); },
   "pl-skip"(el) {
     const e = planDay(el.dataset.date).st[el.dataset.id];
