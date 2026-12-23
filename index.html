@@ -1,62 +1,67 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"></head><body>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"></head><body>
 <title>MasterChen</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Instrument+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+10&family=JetBrains+Mono:wght@400;500;700&family=Reenie+Beanie&display=swap">
 <style>
 /* ================= tokens ================= */
 :root {
   color-scheme: light;
-  --bg:#f6f6f9; --surface:#ffffff; --surface-2:#f0f0f4; --surface-3:#e4e4ea;
-  --border:#e3e3ea; --card-border:transparent;
-  --text:#1d1d24; --text-2:#5f5f6b; --text-3:#9797a3;
-  --ink:#23232b; --on-ink:#ffffff;
-  --cat-study:#6366f1; --cat-study-soft:#e9e9fd; --cat-study-deep:#4548c8;
-  --cat-work:#0d9488; --cat-work-soft:#ddf1ee; --cat-work-deep:#0b6e66;
-  --cat-personal:#d97706; --cat-personal-soft:#f9ecda; --cat-personal-deep:#9d5804;
-  --success:#188647; --success-soft:#e0f2e7;
-  --danger:#c93030; --danger-soft:#fbe9e9;
-  --sw-0:#6366f1; --sw-1:#0ea5e9; --sw-2:#0d9488; --sw-3:#16a34a;
-  --sw-4:#ca8a04; --sw-5:#d97706; --sw-6:#dc2626; --sw-7:#db2777;
-  --sw-8:#9333ea; --sw-9:#64748b; --sw-10:#7c3aed; --sw-11:#0891b2;
+  --bg:#e3dbce; --surface:#f1ebe1; --surface-2:#e5dccd; --surface-3:#d2c7b6; --field:#f8f4ec;
+  --border:#cbbfae; --card-border:#8f8475; --line:#8f8475;
+  --text:#1d1a18; --text-2:#574f47; --text-3:#6f665c;
+  --ink:#1f1c1b; --on-ink:#efe8dc;
+  --accent:#6b2127; --accent-soft:#e6d2ca; --on-accent:#f6efe4;
+  --cat-study:#6b2127; --cat-study-soft:#e6d2ca; --cat-study-deep:#57191e;
+  --cat-work:#3f4a52; --cat-work-soft:#d6d7d3; --cat-work-deep:#2f383f;
+  --cat-personal:#85602a; --cat-personal-soft:#e8d9ba; --cat-personal-deep:#694a1c;
+  --success:#4a5a3a; --success-soft:#d9dcc6;
+  --danger:#9a2c1b; --danger-soft:#efd3c7;
+  --sw-0:#6b2127; --sw-1:#3f5a6b; --sw-2:#3f6159; --sw-3:#4a5a3a;
+  --sw-4:#8a7428; --sw-5:#8a5a26; --sw-6:#8f3a2a; --sw-7:#8a4a5e;
+  --sw-8:#5d4668; --sw-9:#5a544d; --sw-10:#4b4a70; --sw-11:#3c6670;
   --shadow:0 1px 2px rgb(24 24 36 / .05), 0 4px 14px rgb(24 24 36 / .06);
   --sheet-shadow:0 -8px 40px rgb(24 24 36 / .18);
-  --r-sm:7px; --r-md:11px; --r-lg:15px;
-  --font-ui:"Instrument Sans", "Segoe UI", -apple-system, system-ui, sans-serif;
-  --font-display:"Sora", "Segoe UI", -apple-system, system-ui, sans-serif;
+  --r-sm:0px; --r-md:0px; --r-lg:0px;
+  --font-ui:"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  --font-display:"Jersey 10", "JetBrains Mono", ui-monospace, monospace;
+  --font-hand:"Reenie Beanie", "Segoe Print", "Bradley Hand", cursive;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .24 0 0 0 .55 -.2'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --bg:#141419; --surface:#1d1d23; --surface-2:#26262e; --surface-3:#32323c;
-    --border:#2e2e37; --card-border:#2e2e37;
-    --text:#ebebf0; --text-2:#a5a5b1; --text-3:#71717d;
-    --ink:#e8e8ef; --on-ink:#1a1a20;
-    --cat-study:#6366f1; --cat-study-soft:#2c2c52; --cat-study-deep:#a5a7f9;
-    --cat-work:#0d9488; --cat-work-soft:#123531; --cat-work-deep:#4fd4c5;
-    --cat-personal:#d97706; --cat-personal-soft:#3f2d12; --cat-personal-deep:#f3a94e;
-    --success:#3fbf74; --success-soft:#15321f;
-    --danger:#ef6a6a; --danger-soft:#3d1d1d;
-    --sw-0:#8b8df8; --sw-1:#38bdf8; --sw-2:#2dd4bf; --sw-3:#4ade80;
-    --sw-4:#facc15; --sw-5:#fb923c; --sw-6:#f87171; --sw-7:#f472b6;
-    --sw-8:#c084fc; --sw-9:#94a3b8; --sw-10:#a78bfa; --sw-11:#22d3ee;
+    --bg:#161412; --surface:#1f1c19; --surface-2:#2a2622; --surface-3:#3b352f; --field:#191613;
+    --border:#38322d; --card-border:#5b5148; --line:#5b5148;
+    --text:#ebe3d6; --text-2:#b3a899; --text-3:#94897b;
+    --ink:#e6ddcf; --on-ink:#1b1816;
+    --accent:#8c3239; --accent-soft:#3a2221; --on-accent:#f7efe3;
+    --cat-study:#b9565c; --cat-study-soft:#3a2221; --cat-study-deep:#dd9296;
+    --cat-work:#8297a3; --cat-work-soft:#272d31; --cat-work-deep:#a9bcc6;
+    --cat-personal:#c39650; --cat-personal-soft:#352a18; --cat-personal-deep:#dcb679;
+    --success:#94a876; --success-soft:#283020;
+    --danger:#e08067; --danger-soft:#3b211b;
+    --sw-0:#b9565c; --sw-1:#7d9db0; --sw-2:#7ba69b; --sw-3:#94a876;
+    --sw-4:#c4ab54; --sw-5:#c98f52; --sw-6:#cf7560; --sw-7:#c5859a;
+    --sw-8:#a88bb5; --sw-9:#a1978b; --sw-10:#9391bd; --sw-11:#7fadb8;
     --shadow:none; --sheet-shadow:0 -8px 40px rgb(0 0 0 / .5);
   }
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg:#141419; --surface:#1d1d23; --surface-2:#26262e; --surface-3:#32323c;
-  --border:#2e2e37; --card-border:#2e2e37;
-  --text:#ebebf0; --text-2:#a5a5b1; --text-3:#71717d;
-  --ink:#e8e8ef; --on-ink:#1a1a20;
-  --cat-study:#6366f1; --cat-study-soft:#2c2c52; --cat-study-deep:#a5a7f9;
-  --cat-work:#0d9488; --cat-work-soft:#123531; --cat-work-deep:#4fd4c5;
-  --cat-personal:#d97706; --cat-personal-soft:#3f2d12; --cat-personal-deep:#f3a94e;
-  --success:#3fbf74; --success-soft:#15321f;
-  --danger:#ef6a6a; --danger-soft:#3d1d1d;
-  --sw-0:#8b8df8; --sw-1:#38bdf8; --sw-2:#2dd4bf; --sw-3:#4ade80;
-  --sw-4:#facc15; --sw-5:#fb923c; --sw-6:#f87171; --sw-7:#f472b6;
-  --sw-8:#c084fc; --sw-9:#94a3b8; --sw-10:#a78bfa; --sw-11:#22d3ee;
+  --bg:#161412; --surface:#1f1c19; --surface-2:#2a2622; --surface-3:#3b352f; --field:#191613;
+    --border:#38322d; --card-border:#5b5148; --line:#5b5148;
+    --text:#ebe3d6; --text-2:#b3a899; --text-3:#94897b;
+    --ink:#e6ddcf; --on-ink:#1b1816;
+    --accent:#8c3239; --accent-soft:#3a2221; --on-accent:#f7efe3;
+    --cat-study:#b9565c; --cat-study-soft:#3a2221; --cat-study-deep:#dd9296;
+    --cat-work:#8297a3; --cat-work-soft:#272d31; --cat-work-deep:#a9bcc6;
+    --cat-personal:#c39650; --cat-personal-soft:#352a18; --cat-personal-deep:#dcb679;
+    --success:#94a876; --success-soft:#283020;
+    --danger:#e08067; --danger-soft:#3b211b;
+    --sw-0:#b9565c; --sw-1:#7d9db0; --sw-2:#7ba69b; --sw-3:#94a876;
+    --sw-4:#c4ab54; --sw-5:#c98f52; --sw-6:#cf7560; --sw-7:#c5859a;
+    --sw-8:#a88bb5; --sw-9:#a1978b; --sw-10:#9391bd; --sw-11:#7fadb8;
   --shadow:none; --sheet-shadow:0 -8px 40px rgb(0 0 0 / .5);
 }
 
@@ -156,7 +161,6 @@ h1, h2, h3, p { margin: 0; }
   font-weight: 500; font-size: 13.5px; color: var(--text-2); border: 1px solid transparent;
 }
 .seg button[aria-current="true"] { color: var(--text); font-weight: 600; background: var(--surface); box-shadow: var(--shadow); border: 1px solid var(--card-border); }
-@media (min-width: 900px) { .seg-planner { display: none; } }
 
 /* week bar */
 .weekbar {
@@ -382,7 +386,7 @@ h1, h2, h3, p { margin: 0; }
   .sheet { inset: 50% auto auto 50%; transform: translate(-50%, -50%); bottom: auto; width: 460px; border-radius: var(--r-lg); max-height: 86dvh; padding: 20px 22px; }
   .sheet-grip { display: none; }
 }
-@media (max-width: 899px) {
+@media (max-width: 899px) and (pointer: coarse) {
   /* on-screen keyboard escape hatch: give the sheet's own scroller room below the focused field */
   .sheet:has(input:focus, textarea:focus) { padding-bottom: 42dvh; scroll-padding-bottom: 30dvh; }
 }
@@ -574,11 +578,130 @@ textarea.text-input { resize: vertical; min-height: 70px; line-height: 1.5; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+/* weekplan */
+.pl-top { display: flex; align-items: center; gap: 14px; }
+.pl-top .grow, .grow { flex: 1; min-width: 0; }
+.pl-big { font: 600 16px/1.35 var(--font-display); }
+.pl-sub { font-size: 13px; color: var(--text-2); }
+.pl-time { width: 44px; flex-shrink: 0; font-size: 12.5px; font-weight: 600; color: var(--text-2); font-variant-numeric: tabular-nums; }
+.pl-blank { width: 24px; height: 24px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; }
+.row.now { background: var(--surface-2); padding-inline: 8px; margin-inline: -8px; }
+.row.quiet .row-title { color: var(--text-2); font-weight: 400; }
+.pl-warn { color: var(--danger); font-weight: 600; }
+.pl-no { width: 24px; height: 24px; border-radius: 7px; background: var(--danger-soft); color: var(--danger); display: inline-flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; position: relative; }
+.pl-no::after { content: ""; position: absolute; inset: -10px; }
+.pl-days { display: grid; grid-template-columns: 1fr; gap: 12px; }
+@media (min-width: 900px) { .pl-days { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); } }
+.pl-days .card.today { outline: 2px solid var(--ink); outline-offset: -1px; }
+.pl-goal { padding: 9px 0; }
+.pl-goal + .pl-goal { border-top: 1px solid var(--border); }
+.pl-goal .top { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; font-weight: 500; margin-bottom: 7px; }
+.pl-goal .top span:last-child { color: var(--text-2); font-variant-numeric: tabular-nums; }
+.pl-bar { height: 7px; border-radius: 4px; background: var(--surface-3); overflow: hidden; }
+.pl-bar i { display: block; height: 100%; background: var(--success); }
+.pl-tablewrap { overflow-x: auto; }
+.pl-table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+.pl-table th, .pl-table td { padding: 8px 6px; text-align: right; border-top: 1px solid var(--border); white-space: nowrap; }
+.pl-table tr:first-child th { border-top: 0; color: var(--text-2); font-weight: 600; }
+.pl-table th:first-child, .pl-table td:first-child { text-align: left; }
+.pl-table td.ok { color: var(--success); font-weight: 600; }
+.gym-sets { display: grid; grid-template-columns: 48px 1fr 1fr; gap: 8px; align-items: center; margin-top: 10px; font-size: 13px; color: var(--text-2); }
+.gym-sets .text-input { font-size: 16px; text-align: center; padding: 6px; }
+.pl-rules { margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.6; }
+.pl-nav { width: 100%; text-align: left; }
+.pl-nav svg { width: 20px; height: 20px; color: var(--text-2); flex-shrink: 0; }
+
+/* ================= archive look: paper, pixel type, thin rules, burgundy ================= */
+body { font-size: 13.5px; background-image: var(--grain); }
+#sidebar { background-image: var(--grain); }
+.card, .ring-card, .sheet, .cal-cell, .cw-col, .hchip, .quick-add { border: 1px solid var(--line); box-shadow: none; }
+.sheet { background-image: var(--grain); }
+.view-title { font: 400 clamp(56px, 17vw, 84px)/.8 var(--font-display); text-transform: uppercase; letter-spacing: 0; }
+.osbar { display: flex; align-items: center; gap: 12px; background: var(--ink); color: var(--on-ink); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; padding: 7px 12px; margin-bottom: 16px; }
+.osbar .sq { margin-left: auto; display: flex; gap: 4px; }
+.osbar .sq i, .section-label::after { width: 9px; height: 9px; background: currentColor; }
+#topbar { align-items: flex-end; margin-bottom: 8px; }
+.section-label { border: 1px solid var(--line); border-bottom: 0; background: var(--surface); color: var(--text); font-weight: 700; letter-spacing: .04em; margin: 20px 0 0; padding: 9px 12px; }
+.section-label::before { content: "+"; color: var(--accent); }
+.section-label::after { content: ""; margin-left: auto; box-shadow: -13px 0 0 -1px var(--surface), -13px 0 0 0 currentColor, -26px 0 0 -1px var(--surface), -26px 0 0 0 currentColor; }
+.home-col > .section-label:first-child { margin-top: 0; }
+.home-col > .section-label + .habit-chips, .home-col > .section-label + .ring-cards { margin-top: 10px; }
+.btn, .btn-quiet, .btn-danger { text-transform: uppercase; font-size: 12px; letter-spacing: .04em; }
+.btn-primary { background: var(--accent); color: var(--on-accent); }
+.btn-ghost { background: transparent; border: 1px solid var(--line); }
+.btn-ghost:hover { background: var(--surface-2); }
+.btn-quiet { border: 1px solid var(--border); font-weight: 600; }
+.chip, .hchip, .date-chip, .seg, .seg button, .stepper, .stepper button, .weekbar .today-btn, #save-chip, .plus-btn { border-radius: 0; }
+.chip { background: transparent; border: 1px solid var(--line); }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.stepper { background: transparent; border: 1px solid var(--line); }
+.check, .pl-no { border-radius: 0; width: 20px; height: 20px; border-width: 1.5px; border-color: var(--text-2); }
+.pl-blank { width: 20px; height: 20px; }
+.check::after, .pl-no::after { inset: -12px; }
+.cat-dot, .chip .cdot, .hchip .hdot, .nav-dot { border-radius: 0; }
+.row + .row { border-top: 1px dotted var(--line); }
+.weekbar { background: var(--bg); background-image: var(--grain); }
+.weekbar .icon-btn { border: 1px solid var(--line); background: var(--surface); }
+.weekbar-label { font: 400 28px/1 var(--font-display); text-transform: uppercase; }
+.weekbar-label .sub { text-transform: none; color: var(--text-2); }
+.banner { border-radius: 0; border: 1px solid currentColor; }
+.text-input { border-width: 1px; border-color: var(--line); background: var(--field); }
+.pl-big, .sheet h2, .course-name, .habit-name { font: 400 24px/1.05 var(--font-display); }
+.pl-sub { font-size: 12.5px; }
+.focus-stat { font: 400 40px/.9 var(--font-display); }
+.sheet { border-radius: 0; }
+@media (max-width: 899px) { .home-col + .home-col { margin-top: 20px; } }
+.lvl-badge, .lvl-rank, .focus-count, .focus-preview, .cal-title, .cw-head { font-weight: 400; }
+.pl-bar { border-radius: 0; background: var(--surface-3); }
+.pl-bar i, .goal-segs i.on, .goal-segs i.extra { background: var(--accent); }
+.goal-segs i, .xp-bar, .xp-bar i { border-radius: 0; }
+.row.now { background: var(--accent-soft); }
+#tabbar { border-top: 1px solid var(--line); }
+#tabbar button { font-size: 10px; text-transform: uppercase; }
+#tabbar button[aria-current="true"] { background: var(--accent); color: var(--on-accent); }
+.hand { font: 400 25px/1.05 var(--font-hand); letter-spacing: .01em; }
+
+.hero { display: grid; grid-template-columns: 1fr 128px; gap: 14px; align-items: center; margin: 2px 0 16px; }
+.hero .line { color: var(--accent); font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; }
+.hero .hand { color: var(--text-2); margin-top: 8px; }
+.photo { position: relative; background: #ece5d8; padding: 6px 6px 16px; transform: rotate(3deg); border: 1px solid rgb(0 0 0 / .18); }
+.photo svg { display: block; width: 100%; height: auto; }
+.photo::before { content: ""; position: absolute; top: -9px; left: 32%; width: 44px; height: 17px; background: rgb(196 182 157 / .8); transform: rotate(-5deg); }
+.blocks { display: flex; flex-wrap: wrap; gap: 5px; margin: 12px 0 8px; }
+.blocks i { width: 18px; height: 18px; border: 1px solid var(--line); }
+.blocks i.on { background: var(--accent); border-color: var(--accent); }
+.blocks i.no { background: repeating-linear-gradient(45deg, var(--line) 0 1px, transparent 1px 5px); }
+.pl-count { font: 400 62px/.8 var(--font-display); }
+
+@media (min-width: 900px) {
+  #main { max-width: 1240px; }
+  #sidebar { border-right: 1px solid var(--line); }
+  .wordmark { font: 400 36px/1 var(--font-display); text-transform: uppercase; }
+  .nav-item { font-size: 12px; text-transform: uppercase; border: 1px solid transparent; border-bottom-color: var(--border); border-radius: 0; }
+  .nav-item[aria-current="true"] { background: var(--accent); color: var(--on-accent); }
+  .side-photo { margin: auto 26px 6px; }
+  .hero { grid-template-columns: 1fr 150px; }
+}
+@media (max-width: 899px) { .side-photo { display: none; } }
+@media (min-width: 1100px) {
+  .pl-days { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0; border: 1px solid var(--line); }
+  .pl-days .card { border: 0; padding: 10px 9px; min-height: 420px; display: flex; flex-direction: column; background-clip: padding-box; }
+  .pl-days .card + .card { border-left: 1px solid var(--line); }
+  .pl-days .pl-top { gap: 4px; min-height: 40px; align-items: flex-start; }
+  .pl-days .pl-big { font-size: 22px; }
+  .pl-days .pl-big .pl-sub { display: block; font: 400 11.5px/1.3 var(--font-ui); }
+  .pl-days .row { flex-wrap: wrap; gap: 2px 7px; padding: 8px 4px; align-content: center; }
+  .pl-days .row-main { flex-basis: 100%; padding: 0; order: 3; }
+  .pl-days .row-title { font-size: 12.5px; }
+  .pl-days .pl-time { width: auto; font-size: 11px; }
+  .pl-days .ghost-add { margin-top: auto; font-size: 11.5px; }
+}
 </style>
 
 <div id="app">
   <aside id="sidebar" aria-label="Navigation"></aside>
   <div id="main">
+    <div class="osbar"><span>Persoonlijk archief</span><span id="os-week"></span><span class="sq" aria-hidden="true"><i></i><i></i><i></i></span></div>
     <header id="topbar">
       <h1 class="view-title" id="page-title">Home</h1>
       <button id="save-chip" type="button" title="Sync & calendar settings" aria-label="Sync and calendar settings"><span class="dot"></span><span class="chip-text"></span></button>
@@ -645,10 +768,10 @@ function parseDateKey(k) { const [y, m, d] = String(k).split("-").map(Number); r
 function todayKey() { return dateKeyOf(new Date()); }
 function currentWeekKey() { return weekKeyOf(new Date()); }
 function addDaysKey(dateKey, n) { const d = parseDateKey(dateKey); return dateKeyOf(new Date(d.getFullYear(), d.getMonth(), d.getDate() + n)); }
-const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
-const MON3 = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-const DAYS = ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
-const DAY3 = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+const MONTHS = ["januari","februari","maart","april","mei","juni","juli","augustus","september","oktober","november","december"];
+const MON3 = ["jan","feb","mrt","apr","mei","jun","jul","aug","sep","okt","nov","dec"];
+const DAYS = ["Maandag","Dinsdag","Woensdag","Donderdag","Vrijdag","Zaterdag","Zondag"];
+const DAY3 = ["ma","di","wo","do","vr","za","zo"];
 function weekRangeLabel(weekKey) {
   const ds = weekDates(weekKey), a = ds[0], b = ds[6];
   const left = a.getMonth() === b.getMonth() ? String(a.getDate()) : a.getDate() + " " + MON3[a.getMonth()];
@@ -821,6 +944,8 @@ function normalize(d) {
   }
   d.habitLog = cleanLog;
   if (typeof d.history !== "object" || Array.isArray(d.history)) d.history = {};
+  d.plan = normPlan(d.plan);
+  d.planLog = normPlanLog(d.planLog);
   return d;
 }
 const MIGRATIONS = {
@@ -1039,7 +1164,7 @@ function apply(op) {
       break;
     }
     case "settings.patch": Object.assign(S.settings, op.patch); break;
-    default: return false;
+    default: return applyPlanOp(op) === true;
   }
   return true;
 }
@@ -1686,7 +1811,7 @@ async function renderDocument(json) {
   if (!re.test(src)) { const err = new Error("no seed block"); err.code = "capability_disabled"; throw err; }
   src = src.replace(re, (m, a, b) => a + safe + b);
   if (!/^\s*<!doctype/i.test(src)) {
-    src = '<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head><body>' + src + "</body></html>";
+    src = '<!doctype html>\n<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head><body>' + src + "</body></html>";
   }
   return src;
 }
@@ -1725,7 +1850,7 @@ function restoreStash() {
     normalize(S); rev++;
   }
   if (stash.view && typeof stash.view === "object") {
-    if (["home", "planner", "calendar", "focus", "habits"].includes(stash.view.view)) UI.view = stash.view.view;
+    if (Object.hasOwn(VIEWS, stash.view.view)) UI.view = stash.view.view;
     if (CATS.includes(stash.view.plannerTab)) UI.plannerTab = stash.view.plannerTab;
     if (typeof stash.view.weekKey === "string" && parseWeekKey(stash.view.weekKey)) UI.weekKey = stash.view.weekKey;
   }
@@ -1750,28 +1875,28 @@ function updateChrome() {
   const banner = document.getElementById("banner-slot");
   if (!chip) return;
   let cls = "", text = "", title = "";
-  if (mode === "readonly") { cls = "st-readonly"; text = "View-only"; }
-  else if (mode === "load-error") { cls = "st-error"; text = "Data not loaded"; }
+  if (mode === "readonly") { cls = "st-readonly"; text = "Alleen lezen"; }
+  else if (mode === "load-error") { cls = "st-error"; text = "Niet geladen"; }
   else if (mode === "local-only") {
-    if (saveState === "error") { cls = "st-error"; text = "Couldn't save here"; }
-    else { cls = "st-local"; text = "Local only"; }
-  } else if (saveState === "error") { cls = "st-error"; text = "Couldn't save — retry"; title = "Tap to retry"; }
-  else if (saveState === "backoff") { cls = "st-saving"; text = "Will save shortly"; }
-  else if (saveState === "saving") { cls = "st-saving"; text = "Saving…"; }
-  else if (saveState === "dirty") { cls = "st-dirty"; text = "Unsaved"; }
-  else { cls = "st-saved"; text = "Saved"; }
+    if (saveState === "error") { cls = "st-error"; text = "Opslaan mislukt"; }
+    else { cls = "st-local"; text = "Alleen hier"; }
+  } else if (saveState === "error") { cls = "st-error"; text = "Opslaan mislukt"; title = "Tik om opnieuw te proberen"; }
+  else if (saveState === "backoff") { cls = "st-saving"; text = "Slaat zo op"; }
+  else if (saveState === "saving") { cls = "st-saving"; text = "Opslaan…"; }
+  else if (saveState === "dirty") { cls = "st-dirty"; text = "Niet opgeslagen"; }
+  else { cls = "st-saved"; text = "Opgeslagen"; }
   chip.className = cls; chip.title = title;
   chip.querySelector(".chip-text").textContent = text;
   let b = "";
   const updBanner = (typeof updateAvailable !== "undefined" && updateAvailable && !futureVersion)
-    ? '<div class="banner banner-info">A new version is ready.<span class="spacer"></span><button data-action="reload-app">Update now</button></div>' : "";
-  if (futureVersion) b = '<div class="banner banner-warn">This page is running an older version of the app — showing read-only.<span class="spacer"></span><button data-action="reload-app">Reload to update</button></div>';
-  else if (mode === "load-error") b = '<div class="banner banner-warn">Couldn’t load your data — retrying. Editing is paused so nothing gets overwritten.<span class="spacer"></span><button data-action="reload-app">Reload</button></div>';
-  else if (mode === "readonly") b = '<div class="banner banner-info">View-only — you don’t have edit access on this device.</div>';
+    ? '<div class="banner banner-info">Er is een nieuwe versie.<span class="spacer"></span><button data-action="reload-app">Bijwerken</button></div>' : "";
+  if (futureVersion) b = '<div class="banner banner-warn">Deze pagina is verouderd, dus je kunt nu alleen lezen.<span class="spacer"></span><button data-action="reload-app">Vernieuwen</button></div>';
+  else if (mode === "load-error") b = '<div class="banner banner-warn">Je gegevens laden niet. Ik probeer het opnieuw en wijzigen staat even uit.<span class="spacer"></span><button data-action="reload-app">Vernieuwen</button></div>';
+  else if (mode === "readonly") b = '<div class="banner banner-info">Op dit apparaat kun je alleen lezen.</div>';
   else if (mode === "local-only" && UI.bootDone) {
     b = ghAuthFailed
-      ? '<div class="banner banner-warn">Sync code invalid or expired — changes stay in this browser until it’s updated.<span class="spacer"></span><button data-action="open-sync">Update code</button></div>'
-      : '<div class="banner banner-info">Local only — changes stay in this browser.<span class="spacer"></span><button data-action="open-sync">Connect sync</button></div>';
+      ? '<div class="banner banner-warn">Je synccode is ongeldig of verlopen. Wijzigingen blijven in deze browser.<span class="spacer"></span><button data-action="open-sync">Code vernieuwen</button></div>'
+      : '<div class="banner banner-info">Wijzigingen blijven alleen in deze browser.<span class="spacer"></span><button data-action="open-sync">Verbinden</button></div>';
   }
   banner.innerHTML = updBanner + b;
 }
@@ -1861,6 +1986,7 @@ async function boot() {
     openSheet(ps.kind, ps.params);
     if (ps.kind === "sync") refreshFeedsUI();
   }
+  checkPlanLink();
   loadEvents();
   checkAppUpdate(); // records the baseline for the new-version banner
   const rt = timerState();
@@ -1911,7 +2037,7 @@ document.addEventListener("visibilitychange", () => {
    components — helpers, icons, rows, charts, sheet, toast, shell
    ============================================================ */
 const UI = {
-  view: "home", plannerTab: "study", weekKey: currentWeekKey(),
+  view: "today", planDate: null, gymSid: null, plannerTab: "study", weekKey: currentWeekKey(),
   calYear: new Date().getFullYear(), calMonth0: new Date().getMonth(),
   calMode: "month", calDay: null,
   selectedDay: null, sheet: null, insightsOpen: {}, homeAnytimeOpen: false,
@@ -1933,6 +2059,9 @@ function taskContextLabel(t) {
 
 /* icons */
 const IC = {
+  gym: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7v10M17 7v10M3.5 9.5v5M20.5 9.5v5M7 12h10"/></svg>',
+  chart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-7M12 20V5M19 20v-10"/></svg>',
+  more: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
   home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>',
   planner: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="m8.2 12.2 2.3 2.3 5.2-5.2"/></svg>',
   calendar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M3.5 10h17M8 2.8V6.5M16 2.8V6.5"/></svg>',
@@ -2400,24 +2529,31 @@ function toast(text, action) {
 
 /* ---- shell (sidebar + tab bar) ---- */
 const NAV = [
-  { view: "home", label: "Home", icon: "home" },
-  { view: "planner", label: "Planner", icon: "planner" },
-  { view: "calendar", label: "Calendar", icon: "calendar" },
-  { view: "focus", label: "Focus", icon: "focus" },
-  { view: "habits", label: "Habits", icon: "habits" },
+  { view: "today", label: "Vandaag", icon: "planner" },
+  { view: "week", label: "Week", icon: "calendar" },
+  { view: "gym", label: "Gym", icon: "gym" },
+  { view: "progress", label: "Voortgang", icon: "chart" },
+  { view: "more", label: "Meer", icon: "more" },
 ];
+const OLD_NAV = [
+  { view: "focus", label: "Focustimer", icon: "focus" },
+  { view: "planner", label: "Taken", icon: "planner" },
+  { view: "calendar", label: "Agenda", icon: "calendar" },
+  { view: "habits", label: "Oude gewoontes", icon: "habits" },
+  { view: "home", label: "Oud overzicht", icon: "home" },
+];
+const VIEW_TITLE = Object.fromEntries([...NAV, ...OLD_NAV].map(n => [n.view, n.label]));
 function renderShell() {
+  const isOld = OLD_NAV.some(n => n.view === UI.view);
   document.getElementById("tabbar").innerHTML = NAV.map(n =>
-    `<button data-action="nav" data-view="${n.view}" aria-current="${UI.view === n.view}" aria-label="${n.label}">${IC[n.icon]}<span>${n.label}</span></button>`).join("");
+    `<button data-action="nav" data-view="${n.view}" aria-current="${UI.view === n.view || (n.view === "more" && isOld)}" aria-label="${n.label}">${IC[n.icon]}<span>${n.label}</span></button>`).join("");
+  const item = n => `<button class="nav-item" data-action="nav" data-view="${n.view}" aria-current="${UI.view === n.view}">${IC[n.icon]}${n.label}</button>`;
   document.getElementById("sidebar").innerHTML = `
     <div class="wordmark">MasterChen</div>
-    <button class="nav-item" data-action="nav" data-view="home" aria-current="${UI.view === "home"}">${IC.home}Home</button>
-    <div class="nav-section">Planner</div>
-    ${CATS.map(c => `<button class="nav-item" data-action="nav" data-view="planner" data-tab="${c}" aria-current="${UI.view === "planner" && UI.plannerTab === c}"><span class="nav-dot" style="background:${catColor(c)}"></span>${CAT_LABEL[c]}</button>`).join("")}
-    <div class="nav-section">Overview</div>
-    <button class="nav-item" data-action="nav" data-view="calendar" aria-current="${UI.view === "calendar"}">${IC.calendar}Calendar</button>
-    <button class="nav-item" data-action="nav" data-view="focus" aria-current="${UI.view === "focus"}">${IC.focus}Focus</button>
-    <button class="nav-item" data-action="nav" data-view="habits" aria-current="${UI.view === "habits"}">${IC.habits}Habits</button>`;
+    ${NAV.map(item).join("")}
+    <div class="nav-section">Extra</div>
+    ${OLD_NAV.map(item).join("")}
+    <div class="photo side-photo" style="transform:rotate(-3deg)">${photoSVG("stems")}</div>`;
 }
 /* ============================================================
    views
@@ -2977,11 +3113,535 @@ function viewFocus() {
     </div>`;
   }).join("")}</div></div>` : `<div class="empty" style="padding:18px">Complete your first focus session to start earning XP.</div>`}`;
 }
-const VIEWS = { home: viewHome, planner: viewPlanner, calendar: viewCalendar, focus: viewFocus, habits: viewHabits };
+/* ============================================================
+   weekplan — fixed weekly rhythm, daily yes/no log, gym log.
+   The plan itself is personal data: it lives in S.plan / S.planLog
+   (synced to the private data repo), never in this public source.
+   ============================================================ */
+const PK = {
+  work: { l: "Werk", c: 9 }, uni: { l: "Uni", c: 1 }, study: { l: "Studie", c: 0 }, gym: { l: "Gym", c: 6 },
+  sport: { l: "Sport", c: 2 }, english: { l: "Engels", c: 5 }, care: { l: "Verzorging", c: 7 }, other: { l: "Overig", c: 9 },
+};
+const DAG = ["Maandag","Dinsdag","Woensdag","Donderdag","Vrijdag","Zaterdag","Zondag"];
+const DAG2 = ["ma","di","wo","do","vr","za","zo"];
+const MND = ["jan","feb","mrt","apr","mei","jun","jul","aug","sep","okt","nov","dec"];
+const nlDate = (dk) => { const d = parseDateKey(dk); return `${DAG2[isoDow(d)]} ${d.getDate()} ${MND[d.getMonth()]}`; };
+const nlNum = (n) => String(Math.round(n * 100) / 100).replace(".", ",");
+const nlMin = (m) => m < 60 ? `${m} min` : `${nlNum(Math.round(m / 6) / 10)} uur`;
+const isDK = (k) => /^\d{4}-\d{2}-\d{2}$/.test(k || "") && !isNaN(parseDateKey(k).getTime());
+const isHM = (t) => /^([01]\d|2[0-3]):[0-5]\d$/.test(t || "");
+const hmMin = (t) => isHM(t) ? +t.slice(0, 2) * 60 + +t.slice(3) : null;
+const itemMinutes = (it) => { const a = hmMin(it.start), b = hmMin(it.end); return a != null && b != null && b > a ? b - a : 0; };
+const isObj = (x) => !!x && typeof x === "object" && !Array.isArray(x);
+const okKey = (k) => typeof k === "string" && k.length > 0 && k.length < 64 && !["__proto__", "constructor", "prototype"].includes(k);
+
+function normItem(i) {
+  if (!isObj(i) || !okKey(i.id)) return null;
+  const days = Array.isArray(i.days) ? [...new Set(i.days.filter(n => Number.isInteger(n) && n >= 1 && n <= 7))].sort() : [];
+  return { id: i.id, title: String(i.title || "").slice(0, 80) || "Blok", kind: Object.hasOwn(PK, i.kind) ? i.kind : "other", days,
+    start: isHM(i.start) ? i.start : "", end: isHM(i.end) ? i.end : "", check: i.check !== false,
+    mini: String(i.mini || "").slice(0, 80), bring: String(i.bring || "").slice(0, 80),
+    gym: okKey(i.gym) ? i.gym : "", from: isDK(i.from) ? i.from : "" };
+}
+function normPlan(p) {
+  if (!isObj(p) || !Array.isArray(p.items)) return null;
+  const clampInt = (v, lo, hi, def) => Math.max(lo, Math.min(hi, Math.floor(Number(v)) || def));
+  return {
+    start: isDK(p.start) ? p.start : todayKey(),
+    items: p.items.map(normItem).filter(Boolean).slice(0, 100),
+    goals: (Array.isArray(p.goals) ? p.goals : []).filter(g => isObj(g) && Object.hasOwn(PK, g.kind))
+      .map(g => ({ kind: g.kind, label: String(g.label || PK[g.kind].l).slice(0, 40), unit: g.unit === "min" ? "min" : "x", target: clampInt(g.target, 1, 6000, 1) })).slice(0, 10),
+    gym: (Array.isArray(p.gym) ? p.gym : []).filter(s => isObj(s) && okKey(s.id)).map(s => ({ id: s.id, name: String(s.name || s.id).slice(0, 40),
+      ex: (Array.isArray(s.ex) ? s.ex : []).filter(e => isObj(e) && okKey(e.id)).map(e => {
+        const lo = clampInt(e.lo, 1, 600, 8);
+        return { id: e.id, name: String(e.name || "Oefening").slice(0, 60), sets: clampInt(e.sets, 1, 8, 3), lo, hi: Math.max(lo, clampInt(e.hi, 1, 600, 12)), unit: e.unit === "sec" ? "sec" : "kg" };
+      }).slice(0, 20) })).slice(0, 10),
+    rules: (Array.isArray(p.rules) ? p.rules : []).map(r => String(r).slice(0, 200)).slice(0, 12),
+  };
+}
+function normPlanLog(l) {
+  const out = {};
+  if (!isObj(l)) return out;
+  for (const [dk, v] of Object.entries(l)) {
+    if (!isDK(dk) || !isObj(v)) continue;
+    const n = { st: {}, extra: [], gym: {} };
+    for (const [id, e] of Object.entries(isObj(v.st) ? v.st : {})) {
+      if (!okKey(id) || !isObj(e) || !["y", "m", "n", "z"].includes(e.s)) continue;
+      n.st[id] = { s: e.s, k: String(e.k || "other"), m: Math.max(0, Math.floor(Number(e.m)) || 0) };
+      if (e.why) n.st[id].why = String(e.why).slice(0, 200);
+      if (isDK(e.to)) n.st[id].to = e.to;
+    }
+    n.extra = (Array.isArray(v.extra) ? v.extra : []).map(x => { const i = normItem(x); if (i && isDK(x.missed)) i.missed = x.missed; return i; }).filter(Boolean);
+    for (const [sid, exs] of Object.entries(isObj(v.gym) ? v.gym : {})) {
+      if (!okKey(sid) || !isObj(exs)) continue;
+      for (const [eid, sets] of Object.entries(exs)) if (okKey(eid) && Array.isArray(sets))
+        (n.gym[sid] ||= {})[eid] = sets.slice(0, 8).map(s => Array.isArray(s) ? [numOrNull(s[0]), numOrNull(s[1])] : [null, null]);
+    }
+    if (Number(v.sleep) > 0) n.sleep = Math.min(16, Number(v.sleep));
+    if (v.top) n.top = String(v.top).slice(0, 120);
+    if (Object.keys(n.st).length || n.extra.length || Object.keys(n.gym).length || n.sleep || n.top) out[dk] = n;
+  }
+  return out;
+}
+function numOrNull(v) { if (v === null || v === "" || v === undefined) return null; const n = Number(String(v).replace(",", ".")); return Number.isFinite(n) && n >= 0 && n < 2000 ? n : null; }
+function planDay(dk) { return S.planLog[dk] || { st: {}, extra: [], gym: {} }; }
+function planDayRW(dk) { return (S.planLog[dk] ||= { st: {}, extra: [], gym: {} }); }
+
+/* ops; returns undefined when the op is not a plan op */
+function applyPlanOp(op) {
+  switch (op.t) {
+    case "plan.set": { const p = normPlan(op.plan); if (!p) return false; S.plan = p; return true; }
+    case "plan.item": {
+      const it = normItem(op.item); if (!S.plan || !it) return false;
+      const i = S.plan.items.findIndex(x => x.id === it.id);
+      if (i < 0) S.plan.items.push(it); else S.plan.items[i] = it;
+      return true;
+    }
+    case "plan.itemDel": { if (!S.plan) return false; S.plan.items = S.plan.items.filter(x => x.id !== op.id); return true; }
+    case "plan.gym": { if (!S.plan) return false; S.plan = normPlan({ ...S.plan, gym: op.gym }); return true; }
+    case "plan.log": {
+      const d = planDayRW(op.date);
+      if (op.entry) d.st[op.id] = { ...op.entry }; else delete d.st[op.id];
+      return true;
+    }
+    case "plan.extra": { const d = planDayRW(op.date); d.extra = d.extra.filter(x => x.id !== op.item.id); d.extra.push({ ...op.item }); return true; }
+    case "plan.extraDel": { const d = planDayRW(op.date); d.extra = d.extra.filter(x => x.id !== op.id); delete d.st[op.id]; return true; }
+    case "plan.day": { const d = planDayRW(op.date); for (const k of ["sleep", "top"]) if (k in op.patch) { if (op.patch[k]) d[k] = op.patch[k]; else delete d[k]; } return true; }
+    case "plan.sets": { const d = planDayRW(op.date); (d.gym[op.sid] ||= {})[op.eid] = op.sets; return true; }
+  }
+}
+
+/* ---- queries ---- */
+function planItems(dk) {
+  if (!S.plan) return [];
+  const dow = isoDow(parseDateKey(dk)) + 1;
+  const base = dk >= S.plan.start ? S.plan.items.filter(i => i.days.includes(dow) && (!i.from || dk >= i.from)) : [];
+  return [...base, ...planDay(dk).extra].sort((a, b) => (a.start || "99").localeCompare(b.start || "99"));
+}
+const isDone = (e) => !!e && (e.s === "y" || e.s === "m");
+function caughtUp(dk, it) {
+  const to = planDay(dk).st[it.id]?.to;
+  if (!to) return false;
+  const x = planDay(to).extra.find(e => e.missed === dk && e.kind === it.kind);
+  return !!x && isDone(planDay(to).st[x.id]);
+}
+function missedLastTime(kind, dk) {
+  if (!S.plan) return false;
+  for (let i = 1; i <= 14; i++) {
+    const k = addDaysKey(dk, -i);
+    if (k < S.plan.start) return false;
+    const its = planItems(k).filter(x => x.check && x.kind === kind && !x.missed);
+    if (!its.length) continue;
+    const st = planDay(k).st;
+    if (its.every(x => st[x.id]?.s === "z")) continue;
+    return !its.some(x => isDone(st[x.id]) || caughtUp(k, x));
+  }
+  return false;
+}
+function goalScore(g, wk) {
+  let n = 0;
+  for (const d of weekDates(wk)) for (const e of Object.values(planDay(dateKeyOf(d)).st))
+    if (e.k === g.kind && isDone(e)) n += g.unit === "min" ? e.m : 1;
+  return n;
+}
+const goalText = (g, n) => g.unit === "min" ? `${nlNum(Math.round(n / 6) / 10)} van ${nlNum(g.target / 60)} uur` : `${n} van ${g.target}`;
+function dayTotals(dk) {
+  const its = planItems(dk).filter(i => i.check), st = planDay(dk).st;
+  const count = its.filter(i => st[i.id]?.s !== "z");
+  return { total: count.length, done: count.filter(i => isDone(st[i.id])).length, open: its.filter(i => !st[i.id]).length };
+}
+function fullDayStreak() {
+  if (!S.plan) return 0;
+  let n = 0, k = todayKey(), t = dayTotals(k);
+  if (t.total && t.done === t.total) n++;
+  for (k = addDaysKey(k, -1); k >= S.plan.start; k = addDaysKey(k, -1)) {
+    t = dayTotals(k);
+    if (!t.total) continue;
+    if (t.done < t.total) break;
+    n++;
+  }
+  return n;
+}
+function lastSets(eid, before) {
+  for (const dk of Object.keys(S.planLog).filter(k => k < before).sort().reverse())
+    for (const exs of Object.values(S.planLog[dk].gym)) {
+      const sets = (exs[eid] || []).filter(s => s[1]);
+      if (sets.length) return { dk, sets };
+    }
+  return null;
+}
+function nextWeight(ex, last) {
+  if (!last || ex.unit !== "kg") return null;
+  const kg = Math.max(...last.sets.map(s => s[0] || 0));
+  if (!kg) return null;
+  const up = last.sets.length >= ex.sets && last.sets.every(s => s[1] >= ex.hi && (s[0] || 0) >= kg);
+  return { kg: up ? kg + 2.5 : kg, up };
+}
+
+/* drawn "photos" for the collage look */
+function photoSVG(kind) {
+  const win = (x, y, w, h, seed) => { let o = ""; for (let r = 0; r < h / 7 - 1; r++) for (let c = 0; c < w / 6 - 1; c++) if ((r * 7 + c * 5 + seed) % 11 < 2) o += `<rect x="${x + 3 + c * 6}" y="${y + 4 + r * 7}" width="2" height="3"/>`; return o; };
+  const B = [[0, 104, 24, 46], [22, 86, 20, 64], [42, 110, 22, 40], [63, 74, 24, 76], [87, 98, 20, 52], [106, 82, 14, 68]];
+  const city = `<rect width="120" height="150" fill="url(#pg-${kind})"/><circle cx="82" cy="33" r="11" fill="#eadfc9"/><circle cx="87.5" cy="30" r="10.5" fill="#2b2630"/>
+    <g fill="#eadfc9"><rect x="22" y="22" width="1" height="1"/><rect x="48" y="14" width="1" height="1"/><rect x="58" y="42" width="1" height="1"/><rect x="104" y="54" width="1" height="1"/></g>
+    <g fill="#15110f">${B.map(b => `<rect x="${b[0]}" y="${b[1]}" width="${b[2]}" height="${b[3]}"/>`).join("")}<path d="M74 74V58h1.5v16z"/></g>
+    <g fill="#d9a066">${B.map((b, i) => win(...b, i * 3)).join("")}</g>
+    <g stroke="#15110f" fill="none" stroke-width="1.6"><path d="M0 20C18 24 30 38 40 62M10 23c10-4 16-12 18-22M25 36c10 0 18-5 24-12M34 48c-8 4-16 4-24 1"/></g>
+    <g fill="#15110f">${[[28,3],[24,10],[49,24],[42,30],[36,34],[12,48],[20,51],[38,60],[8,30],[31,42],[17,14],[4,14]].map(([x, y], i) => `<ellipse cx="${x}" cy="${y}" rx="4.6" ry="2.3" transform="rotate(${i * 37} ${x} ${y})"/>`).join("")}</g>`;
+  const stems = `<rect width="120" height="150" fill="#1d1917"/><g stroke="#8d8069" fill="none" stroke-width="1.2"><path d="M60 150C58 110 62 70 48 26M60 120C72 96 84 80 92 48M59 104C44 90 32 84 24 62"/></g>
+    <g fill="#d8cbb2">${[[48, 26, 9], [92, 48, 8], [24, 62, 7]].map(([x, y, n]) => Array.from({ length: 7 }, (_, i) => `<ellipse cx="${x}" cy="${y - n * .7}" rx="${n * .34}" ry="${n * .75}" transform="rotate(${i * 51.4} ${x} ${y})"/>`).join("") + `<circle cx="${x}" cy="${y}" r="${n * .3}" fill="#6b2127"/>`).join("")}</g>
+    <g fill="#5e5644"><ellipse cx="67" cy="88" rx="10" ry="3.2" transform="rotate(-38 67 88)"/><ellipse cx="50" cy="74" rx="9" ry="3" transform="rotate(30 50 74)"/><ellipse cx="54" cy="128" rx="10" ry="3" transform="rotate(24 54 128)"/></g>`;
+  return `<svg viewBox="0 0 120 150" aria-hidden="true"><defs><linearGradient id="pg-${kind}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#242029"/><stop offset=".45" stop-color="#4d3237"/><stop offset=".75" stop-color="#9a5140"/></linearGradient></defs>${kind === "stems" ? stems : city}</svg>`;
+}
+
+/* ---- rows ---- */
+function planRowHTML(it, dk) {
+  const e = planDay(dk).st[it.id], future = dk > todayKey(), c = swColor(PK[it.kind].c);
+  const now = dk === todayKey() && hmMin(it.start) != null && (() => { const n = new Date(), m = n.getHours() * 60 + n.getMinutes(); return m >= hmMin(it.start) && m < (hmMin(it.end) ?? hmMin(it.start) + 30); })();
+  const done = isDone(e);
+  let mark;
+  if (!it.check) mark = `<span class="pl-blank"><span class="cat-dot" style="background:${c}"></span></span>`;
+  else if (e && !done) mark = `<button class="pl-no" data-action="pl-skip" data-id="${esc(it.id)}" data-date="${dk}" aria-label="${esc(it.title)}: ${e.s === "z" ? "ziek" : "niet gedaan"}, wijzigen">${e.s === "z" ? "z" : "×"}</button>`;
+  else mark = `<button class="check" data-action="pl-check" data-id="${esc(it.id)}" data-date="${dk}" aria-pressed="${done}" ${future ? "disabled" : ""} aria-label="${done ? "Zet terug" : "Gedaan"}: ${esc(it.title)}" style="${done ? `background:${c};border-color:${c}` : ""}${future ? "opacity:.35" : ""}">${IC.check}</button>`;
+  const meta = [];
+  if (it.end) meta.push(`tot ${esc(it.end)}`);
+  if (it.missed) meta.push(`inhalen van ${nlDate(it.missed)}`);
+  if (it.bring && !done) meta.push(`meenemen: ${esc(it.bring)}`);
+  if (e?.s === "m") meta.push("minimum gedaan");
+  if (e?.s === "n") meta.push(`niet gedaan${e.why ? ": " + esc(e.why) : ""}${e.to ? ", inhalen " + nlDate(e.to) : ""}`);
+  if (e?.s === "z") meta.push("ziek of geblesseerd");
+  const warn = it.check && !e && dk === todayKey() && !it.missed && missedLastTime(it.kind, dk) ? `<div class="row-meta pl-warn">Vorige keer overgeslagen. Vandaag telt.</div>` : "";
+  const inner = `<div class="row-title">${esc(it.title)}</div>${meta.length ? `<div class="row-meta">${meta.join(" · ")}</div>` : ""}${warn}`;
+  const go = it.check && !done && !e && !future
+    ? (it.kind === "gym" && it.gym ? `<button class="btn-quiet" data-action="pl-gym" data-sid="${esc(it.gym)}">Open</button>`
+      : it.kind === "study" && dk === todayKey() ? `<button class="btn-quiet" data-action="pl-focus" data-id="${esc(it.id)}">Focus</button>` : "") : "";
+  return `<div class="row${done ? " done" : ""}${it.check ? "" : " quiet"}${now ? " now" : ""}">
+    <span class="pl-time">${esc(it.start)}</span>${mark}
+    ${it.check && !future ? `<button class="row-main" data-action="pl-skip" data-id="${esc(it.id)}" data-date="${dk}">${inner}</button>` : `<div class="row-main">${inner}</div>`}${go}</div>`;
+}
+function goalsHTML(wk) {
+  return S.plan.goals.map(g => {
+    const n = goalScore(g, wk), unit = g.unit === "min" ? 60 : 1, seg = Math.ceil(g.target / unit);
+    return `<div class="pl-goal"><div class="top"><span>${esc(g.label)}</span><span>${goalText(g, n)}</span></div>
+      ${seg <= 14 ? `<div class="goal-segs">${Array.from({ length: seg }, (_, i) => `<i class="${i < Math.floor(n / unit) ? "on" : ""}"></i>`).join("")}</div>`
+        : `<div class="pl-bar"><i style="width:${Math.min(100, Math.round(100 * n / g.target))}%"></i></div>`}</div>`;
+  }).join("");
+}
+function planSetupHTML() {
+  return `<div class="card"><h2 class="pl-big">Je hebt nog geen weekplan</h2>
+    <p class="pl-sub" style="margin:6px 0 14px">Open je persoonlijke planlink, plak je plan of begin leeg. Je plan staat in je eigen gegevens en niet in de openbare code.</p>
+    <div class="chip-row"><button class="btn btn-primary" data-action="pl-paste">Plan plakken</button>
+    <button class="btn btn-ghost" data-action="pl-empty">Leeg beginnen</button></div></div>`;
+}
+
+/* ---- views ---- */
+function viewToday() {
+  if (!S.plan) return planSetupHTML();
+  const today = todayKey(), dk = isDK(UI.planDate) && UI.planDate <= addDaysKey(today, 7) ? UI.planDate : today;
+  const d = parseDateKey(dk), its = planItems(dk), t = dayTotals(dk), log = planDay(dk);
+  const yk = addDaysKey(dk, -1), top = planDay(yk).top, topDone = isDone(log.st.top);
+  const yOpen = dk === today && yk >= S.plan.start ? dayTotals(yk).open : 0;
+  const streak = fullDayStreak();
+  return `<div class="hero"><div><div class="line">Weekplan / ${d.getFullYear()}</div>
+      <div class="hand">${top ? "één taak, één dag tegelijk" : "kleine stappen, elke dag"} ✦</div></div><div class="photo">${photoSVG("city")}</div></div>
+  <div class="weekbar">
+      <button class="icon-btn" data-action="pl-day" data-d="-1" aria-label="Vorige dag">${IC.left}</button>
+      <div class="weekbar-label"><span>${DAG[isoDow(d)]} ${d.getDate()} ${MND[d.getMonth()]}</span><span class="sub">Week ${parseWeekKey(weekKeyOf(d)).week}</span></div>
+      ${dk === today ? "" : `<button class="today-btn" data-action="pl-now">Vandaag</button>`}
+      <button class="icon-btn" data-action="pl-day" data-d="1" aria-label="Volgende dag">${IC.right}</button></div>
+  ${yOpen ? `<div class="banner banner-warn"><span>Gisteren staan nog ${yOpen} dingen open.</span><span class="spacer"></span><button data-action="pl-day" data-d="-1">Invullen</button></div>` : ""}
+  <div class="home-grid"><div class="home-col">
+    <div class="card pl-top"><div class="pl-count">${t.done}/${t.total}</div>
+      <div class="grow"><div class="pl-big">${!t.total ? "Niets af te vinken" : t.done === t.total ? "Alles gedaan" : `Nog ${t.total - t.done} te gaan`}</div>
+      <div class="blocks" aria-hidden="true">${its.filter(i => i.check).map(i => `<i class="${isDone(log.st[i.id]) ? "on" : log.st[i.id] ? "no" : ""}"></i>`).join("")}</div>
+      <div class="pl-sub">${streak ? `${streak} ${streak === 1 ? "volledige dag" : "volledige dagen op rij"}` : "Vink alles af voor je eerste volledige dag"}</div></div></div>
+    ${top ? `<div class="section-label">Je ene taak</div><div class="card"><div class="row${topDone ? " done" : ""}">
+      <button class="check" data-action="pl-top" data-date="${dk}" aria-pressed="${topDone}" ${dk > today ? "disabled" : ""} aria-label="Gedaan: ${esc(top)}" style="${topDone ? "background:var(--success);border-color:var(--success)" : ""}">${IC.check}</button>
+      <div class="row-main"><div class="row-title hand">${esc(top)}</div></div></div></div>` : ""}
+    <div class="section-label">Dagplan</div>
+    <div class="card">${its.length ? `<div class="rows">${its.map(i => planRowHTML(i, dk)).join("")}</div>` : `<div class="empty" style="padding:10px">Niets gepland.</div>`}</div>
+  </div><div class="home-col">
+    ${dk > today ? "" : `<div class="section-label">Avondcheck-in</div>
+    <div class="card">
+      <div class="switch-row"><span class="lbl">Slaap afgelopen nacht</span><div class="stepper"><button type="button" data-action="pl-sleep" data-d="-0.5" data-date="${dk}" aria-label="Minder">−</button><span class="val">${log.sleep ? nlNum(log.sleep) + " uur" : "–"}</span><button type="button" data-action="pl-sleep" data-d="0.5" data-date="${dk}" aria-label="Meer">+</button></div></div>
+      <div class="field" style="margin:12px 0"><label for="pl-top-in">Je ene taak voor morgen</label>
+        <input id="pl-top-in" class="text-input" type="text" maxlength="120" value="${esc(log.top || "")}" data-pl-top="${dk}" placeholder="Bijv. opgave 3 tot en met 6"></div>
+      <button class="btn btn-primary" style="width:100%" data-action="pl-copy" data-date="${dk}">Kopieer check-in voor Claude</button>
+    </div>`}
+    <div class="section-label">Deze week</div><div class="card">${goalsHTML(weekKeyOf(d)) || `<div class="pl-sub">Geen weekdoelen ingesteld.</div>`}</div>
+  </div></div>`;
+}
+function viewWeek() {
+  if (!S.plan) return planSetupHTML();
+  const today = todayKey();
+  return `${weekbarHTML("all").replace("Previous week", "Vorige week").replace("Next week", "Volgende week").replace("Jump to another week", "Kies een week").replace(">Today<", ">Deze week<")}
+  <div class="pl-days">${weekDates(UI.weekKey).map((d, i) => {
+    const dk = dateKeyOf(d), its = planItems(dk), t = dayTotals(dk);
+    return `<section class="card${dk === today ? " today" : ""}"><div class="pl-top"><h2 class="pl-big grow">${DAG[i]} <span class="pl-sub">${d.getDate()} ${MND[d.getMonth()]}</span></h2>
+      ${t.total && dk <= today ? `<span class="date-chip">${t.done}/${t.total}</span>` : ""}</div>
+      <div class="rows">${its.map(it => { const e = planDay(dk).st[it.id]; return `<button class="row pl-nav${isDone(e) ? " done" : ""}${it.check ? "" : " quiet"}" data-action="${it.missed || !S.plan.items.some(x => x.id === it.id) ? "pl-skip" : "pl-edit"}" data-id="${esc(it.id)}" data-date="${dk}">
+        <span class="pl-time">${esc(it.start)}</span><span class="cat-dot" style="background:${swColor(PK[it.kind].c)}"></span>
+        <span class="row-main"><span class="row-title">${esc(it.title)}</span></span>${isDone(e) ? `<span class="pl-sub">✓</span>` : e?.s === "n" ? `<span class="pl-warn">×</span>` : ""}</button>`; }).join("") || `<div class="pl-sub" style="padding:10px 0">Vrij</div>`}</div>
+      <button class="ghost-add" data-action="pl-new" data-dow="${i + 1}">${IC.plus}<span>Blok toevoegen</span></button></section>`;
+  }).join("")}</div>`;
+}
+function gymSession() {
+  const g = S.plan.gym;
+  if (g.some(s => s.id === UI.gymSid)) return g.find(s => s.id === UI.gymSid);
+  for (let i = 0; i < 7; i++) {
+    const dk = addDaysKey(todayKey(), i), st = planDay(dk).st;
+    const it = planItems(dk).find(x => x.kind === "gym" && x.gym && (i > 0 || !isDone(st[x.id])));
+    const s = it && g.find(x => x.id === it.gym);
+    if (s) return s;
+  }
+  return g[0];
+}
+function viewGym() {
+  if (!S.plan) return planSetupHTML();
+  if (!S.plan.gym.length) return `<div class="card"><div class="empty">Er staat nog geen gymschema in je plan.</div><button class="btn btn-primary" data-action="pl-session-new">Training toevoegen</button></div>`;
+  const s = gymSession(), dk = todayKey(), cur = planDay(dk).gym[s.id] || {};
+  return `<div class="chip-row" style="margin:10px 0 14px">${S.plan.gym.map(x => `<button class="chip" data-action="pl-gym" data-sid="${esc(x.id)}" aria-pressed="${x.id === s.id}">${esc(x.name)}</button>`).join("")}</div>
+  <div class="group-grid">${s.ex.map(ex => {
+    const last = lastSets(ex.id, dk), nx = nextWeight(ex, last), sets = cur[ex.id] || [];
+    const hint = !last ? "Eerste keer. Kies een gewicht waarbij je nog 2 herhalingen over hebt."
+      : `Vorige keer (${nlDate(last.dk)}): ${last.sets.map(x => (ex.unit === "kg" ? (x[0] != null ? nlNum(x[0]) + " kg × " : "") + x[1] : x[1] + " sec")).join(", ")}.${nx ? (nx.up ? ` Vandaag ${nlNum(nx.kg)} kg.` : ` Blijf op ${nlNum(nx.kg)} kg en doe meer herhalingen.`) : ""}`;
+    return `<section class="card"><div class="pl-top"><h2 class="pl-big grow">${esc(ex.name)}</h2><button class="btn-quiet" data-action="pl-ex" data-sid="${esc(s.id)}" data-id="${esc(ex.id)}">Wijzig</button></div>
+      <div class="pl-sub">${ex.sets} × ${ex.lo}–${ex.hi}${ex.unit === "sec" ? " sec" : ""}</div><div class="pl-sub" style="margin-top:4px">${hint}</div>
+      <div class="gym-sets"${ex.unit === "sec" ? ` style="grid-template-columns:48px 1fr"` : ""}>${Array.from({ length: ex.sets }, (_, i) => `<span>Set ${i + 1}</span>
+        ${ex.unit === "kg" ? `<input class="text-input" inputmode="decimal" aria-label="${esc(ex.name)} set ${i + 1} gewicht" placeholder="${nx ? nlNum(nx.kg) + " " : ""}kg" value="${sets[i]?.[0] != null ? nlNum(sets[i][0]) : ""}" data-set="${i}" data-f="0" data-ex="${esc(ex.id)}" data-sid="${esc(s.id)}">` : ""}
+        <input class="text-input" inputmode="numeric" aria-label="${esc(ex.name)} set ${i + 1} ${ex.unit === "sec" ? "seconden" : "herhalingen"}" placeholder="${ex.unit === "sec" ? "sec" : "herh."}" value="${sets[i]?.[1] != null ? nlNum(sets[i][1]) : ""}" data-set="${i}" data-f="1" data-ex="${esc(ex.id)}" data-sid="${esc(s.id)}">`).join("")}</div></section>`;
+  }).join("")}</div>
+  <button class="ghost-add" data-action="pl-ex" data-sid="${esc(s.id)}">${IC.plus}<span>Oefening toevoegen</span></button>
+  <button class="btn btn-primary" style="width:100%;margin-top:8px;min-height:48px" data-action="pl-gymdone" data-sid="${esc(s.id)}">Training klaar</button>`;
+}
+function viewProgress() {
+  if (!S.plan) return planSetupHTML();
+  const cw = currentWeekKey(), today = todayKey(), goals = S.plan.goals;
+  const weeks = Array.from({ length: 8 }, (_, i) => addWeeks(cw, -i)).filter(w => w === cw || dateKeyOf(weekDates(w)[6]) >= S.plan.start);
+  const sl = Array.from({ length: 7 }, (_, i) => planDay(addDaysKey(today, -i)).sleep).filter(Boolean);
+  const warn = [...new Set(S.plan.items.filter(i => i.check).map(i => i.kind))].filter(k => missedLastTime(k, today));
+  return `<div class="home-grid"><div class="home-col">
+    <div class="section-label">Deze week</div><div class="card">${goalsHTML(cw) || `<div class="pl-sub">Geen weekdoelen ingesteld.</div>`}</div>
+    ${warn.length ? `<div class="banner banner-warn"><span>Vorige keer overgeslagen: ${warn.map(k => PK[k].l.toLowerCase()).join(", ")}. Niet nog een keer.</span></div>` : ""}
+    <div class="ring-cards" style="grid-template-columns:1fr 1fr;margin-top:14px">
+      <div class="ring-card"><span class="focus-stat">${fullDayStreak()}</span><span class="lbl">volledige dagen op rij</span></div>
+      <div class="ring-card"><span class="focus-stat">${sl.length ? nlNum(Math.round(10 * sl.reduce((a, b) => a + b, 0) / sl.length) / 10) : "–"}</span><span class="lbl">uur slaap gemiddeld, 7 dagen</span></div></div>
+  </div><div class="home-col">
+    ${goals.length ? `<div class="section-label">Per week</div><div class="card pl-tablewrap"><table class="pl-table"><tr><th>Week</th>${goals.map(g => `<th>${esc(g.label)}</th>`).join("")}</tr>
+      ${weeks.map(w => `<tr><td>${parseWeekKey(w).week}${w === cw ? " (nu)" : ""}</td>${goals.map(g => { const n = goalScore(g, w); return `<td class="${n >= g.target ? "ok" : ""}">${g.unit === "min" ? nlNum(Math.round(n / 6) / 10) + " u" : n}</td>`; }).join("")}</tr>`).join("")}</table></div>` : ""}
+    ${S.plan.rules.length ? `<div class="section-label">Je regels</div><div class="card"><ol class="pl-rules">${S.plan.rules.map(r => `<li>${esc(r)}</li>`).join("")}</ol></div>` : ""}
+  </div></div>`;
+}
+function viewMore() {
+  const r = (a, icon, t, s) => `<button class="row pl-nav" ${a}>${IC[icon]}<span class="row-main"><span class="row-title">${t}</span><br><span class="row-meta">${s}</span></span></button>`;
+  return `<div class="card" style="margin-top:10px"><div class="rows">
+    ${r('data-action="nav" data-view="focus"', "focus", "Focustimer", "Studeren in blokken")}
+    ${r('data-action="nav" data-view="planner"', "planner", "Taken", "Losse taken voor studie, werk en privé")}
+    ${r('data-action="nav" data-view="calendar"', "calendar", "Agenda", "Taken en gekoppelde agenda’s")}
+    ${r('data-action="nav" data-view="habits"', "habits", "Oude gewoontes", "Wat je eerder bijhield")}
+    ${r('data-action="nav" data-view="home"', "home", "Oud overzicht", "Het vorige startscherm")}
+  </div></div><div class="card" style="margin-top:12px"><div class="rows">
+    ${r('data-action="pl-paste"', "planner", "Weekplan vervangen", "Plak een nieuw plan")}
+    ${r('data-action="open-sync"', "gear", "Synchronisatie en back-up", mode === "github" ? "Verbonden" : "Alleen op dit apparaat")}
+  </div></div>`;
+}
+
+/* ---- plan link: #plan=<base64url JSON>. The fragment never reaches a server. ---- */
+function checkPlanLink() {
+  const m = /^#plan=([\w-]+)$/.exec(location.hash);
+  if (!m) return false;
+  history.replaceState(null, "", location.pathname + location.search + "#/today");
+  UI.view = "today";
+  let plan = null;
+  try { plan = normPlan(JSON.parse(b64decodeUtf8(m[1].replace(/-/g, "+").replace(/_/g, "/")))); } catch {}
+  render();
+  if (plan) openSheet("planimport", { plan }); else toast("Deze planlink klopt niet.");
+  return true;
+}
+function planFind(id, dk) { return planItems(dk).find(i => i.id === id) || S.plan?.items.find(i => i.id === id); }
+function planEntry(it, s, more) { return { s, k: it.kind, m: s === "m" ? 10 : itemMinutes(it), ...more }; }
+function checkinText(dk) {
+  const log = planDay(dk), lines = [`Check-in ${nlDate(dk)}`];
+  for (const it of planItems(dk).filter(i => i.check)) {
+    const e = log.st[it.id];
+    lines.push(`${it.title}: ${!e ? "nog open" : e.s === "y" ? "ja" : e.s === "m" ? "minimum" : e.s === "z" ? "ziek of geblesseerd" : "nee" + (e.why ? `, ${e.why}` : "") + (e.to ? `, inhalen ${nlDate(e.to)}` : "")}`);
+  }
+  const top = planDay(addDaysKey(dk, -1)).top;
+  if (top) lines.push(`Taak van vandaag (${top}): ${isDone(log.st.top) ? "ja" : "nee"}`);
+  lines.push(`Slaap: ${log.sleep ? nlNum(log.sleep) + " uur" : "niet ingevuld"}`);
+  if (log.top) lines.push(`Taak voor morgen: ${log.top}`);
+  for (const [sid, exs] of Object.entries(log.gym)) {
+    const s = S.plan.gym.find(x => x.id === sid); if (!s) continue;
+    const parts = s.ex.map(ex => { const z = (exs[ex.id] || []).filter(x => x[1]); return z.length ? `${ex.name} ${z.map(x => (x[0] != null ? nlNum(x[0]) + "x" : "") + x[1]).join("/")}` : ""; }).filter(Boolean);
+    if (parts.length) lines.push(`${s.name}: ${parts.join("; ")}`);
+  }
+  lines.push(`Week: ${S.plan.goals.map(g => `${g.label} ${goalText(g, goalScore(g, weekKeyOf(parseDateKey(dk))))}`).join(", ")}`);
+  return lines.join("\n");
+}
+
+const PLAN_SHEETS = {
+  planimport(p) {
+    return `<h2>Dit weekplan gebruiken?</h2>
+      <p class="pl-sub" style="margin-bottom:12px">${p.plan.items.length} blokken, ${p.plan.gym.length} gymtrainingen en ${p.plan.goals.length} weekdoelen. ${S.plan ? "Je huidige plan wordt vervangen. Wat je al hebt afgevinkt, blijft bewaard." : "Je oude taken en gewoontes blijven bewaard."}</p>
+      <div class="sheet-footer"><button class="btn btn-ghost" data-action="sheet-close">Annuleren</button><button class="btn btn-primary" data-action="pl-import">Gebruiken</button></div>`;
+  },
+  planpaste(p) {
+    return `<h2>Weekplan plakken</h2><div class="field"><label>Planlink of JSON</label><textarea class="text-input" rows="6" data-draft-field="text" data-autofocus>${esc(p.draft.text)}</textarea></div>
+      <div class="sheet-footer"><button class="btn btn-primary" data-action="pl-paste-go">Verder</button></div>`;
+  },
+  planskip(p) {
+    const it = planFind(p.id, p.date); if (!it) return `<h2>Blok niet gevonden</h2>`;
+    const d = p.draft, e = planDay(p.date).st[p.id];
+    const days = Array.from({ length: 7 }, (_, i) => addDaysKey(todayKey(), i)).filter(k => k > p.date);
+    return `<h2>${esc(it.title)}, ${nlDate(p.date)}</h2>
+      <div class="chip-row" style="margin-bottom:14px"><button class="btn btn-primary" data-action="pl-mark" data-s="y">Gedaan</button>
+        ${it.mini ? `<button class="btn btn-ghost" data-action="pl-mark" data-s="m">Minimum gedaan: ${esc(it.mini)}</button>` : ""}
+        <button class="btn btn-ghost" data-action="pl-mark" data-s="z">Ziek of geblesseerd</button></div>
+      <div class="field"><label>Niet gedaan: waarom?</label><input class="text-input" type="text" maxlength="200" value="${esc(d.why)}" data-draft-field="why"></div>
+      <div class="field"><label>Inhalen op</label><div class="chip-row">${days.map(k => `<button class="chip" data-action="pl-to" data-k="${k}" aria-pressed="${d.to === k}">${nlDate(k)}</button>`).join("")}</div></div>
+      ${d.to ? `<div class="field"><label>Hoe laat?</label><input class="text-input" type="time" value="${esc(d.at)}" data-draft-field="at"></div>` : ""}
+      <div class="sheet-footer">${e ? `<button class="btn-quiet" data-action="pl-mark" data-s="">Wissen</button>` : ""}<button class="btn-danger" data-action="pl-mark" data-s="n">Opslaan als niet gedaan</button></div>`;
+  },
+  planitem(p) {
+    const d = p.draft;
+    return `<h2>${p.isNew ? "Nieuw blok" : "Blok wijzigen"}</h2>
+      <div class="field"><label>Naam</label><input class="text-input" type="text" maxlength="80" value="${esc(d.title)}" data-draft-field="title" data-autofocus></div>
+      <div class="field"><label>Soort</label><div class="chip-row">${Object.entries(PK).map(([k, v]) => `<button class="chip" data-action="pl-kind" data-k="${k}" aria-pressed="${d.kind === k}">${v.l}</button>`).join("")}</div></div>
+      ${d.kind === "gym" && S.plan.gym.length ? `<div class="field"><label>Training</label><div class="chip-row">${S.plan.gym.map(s => `<button class="chip" data-action="pl-gsel" data-k="${esc(s.id)}" aria-pressed="${d.gym === s.id}">${esc(s.name)}</button>`).join("")}</div></div>` : ""}
+      <div class="field"><label>Dagen</label><div class="chip-row">${DAG2.map((n, i) => `<button class="chip" data-action="pl-dow" data-n="${i + 1}" aria-pressed="${d.days.includes(i + 1)}">${n}</button>`).join("")}</div></div>
+      <div class="field" style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div><label class="pl-sub">Van</label><input class="text-input" type="time" value="${esc(d.start)}" data-draft-field="start" aria-label="Van"></div><div><label class="pl-sub">Tot</label><input class="text-input" type="time" value="${esc(d.end)}" data-draft-field="end" aria-label="Tot"></div></div>
+      <div class="field"><label>Minimum op een zware dag</label><input class="text-input" type="text" maxlength="80" value="${esc(d.mini)}" data-draft-field="mini" placeholder="Bijv. 5 minuten"></div>
+      <div class="field"><label>Meenemen</label><input class="text-input" type="text" maxlength="80" value="${esc(d.bring)}" data-draft-field="bring"></div>
+      <div class="switch-row"><span class="lbl">Afvinken</span><button class="switch" role="switch" data-action="pl-chk" aria-checked="${d.check}" aria-pressed="${d.check}" aria-label="Afvinken"></button></div>
+      <div class="sheet-footer">${p.isNew ? "" : `<button class="btn-danger" data-action="pl-item-delete">${UI.confirm2 === "plitem" ? "Echt verwijderen?" : "Verwijderen"}</button>`}<button class="btn btn-primary" data-action="pl-item-save">Opslaan</button></div>
+      ${p.isNew ? "" : `<p class="hint">Dit geldt voor elke week.</p>`}`;
+  },
+  planex(p) {
+    const d = p.draft, n = (f, l) => `<div><label class="pl-sub">${l}</label><input class="text-input" inputmode="numeric" value="${esc(d[f])}" data-draft-field="${f}" aria-label="${l}"></div>`;
+    return `<h2>${p.id ? "Oefening wijzigen" : "Oefening toevoegen"}</h2>
+      <div class="field"><label>Naam</label><input class="text-input" type="text" maxlength="60" value="${esc(d.name)}" data-draft-field="name" data-autofocus></div>
+      <div class="field" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">${n("sets", "Sets")}${n("lo", "Minimaal")}${n("hi", "Maximaal")}</div>
+      <div class="field"><label>Tellen in</label><div class="chip-row"><button class="chip" data-action="pl-unit" data-k="kg" aria-pressed="${d.unit === "kg"}">Herhalingen</button><button class="chip" data-action="pl-unit" data-k="sec" aria-pressed="${d.unit === "sec"}">Seconden</button></div></div>
+      <div class="sheet-footer">${p.id ? `<button class="btn-danger" data-action="pl-ex-delete">${UI.confirm2 === "plex" ? "Echt verwijderen?" : "Verwijderen"}</button>` : ""}<button class="btn btn-primary" data-action="pl-ex-save">Opslaan</button></div>`;
+  },
+};
+const draftSet = (k, v) => { syncDraftInputs(); UI.sheet.params.draft[k] = v; renderSheet(); };
+const PLAN_ACTIONS = {
+  "pl-day"(el) { UI.planDate = addDaysKey(isDK(UI.planDate) ? UI.planDate : todayKey(), +el.dataset.d); if (UI.planDate > addDaysKey(todayKey(), 7)) UI.planDate = addDaysKey(todayKey(), 7); render(); },
+  "pl-now"() { UI.planDate = null; render(); },
+  "pl-check"(el) {
+    const dk = el.dataset.date, it = planFind(el.dataset.id, dk); if (!it || dk > todayKey()) return;
+    dispatch({ t: "plan.log", date: dk, id: it.id, entry: isDone(planDay(dk).st[it.id]) ? null : planEntry(it, "y") });
+  },
+  "pl-top"(el) { const dk = el.dataset.date; dispatch({ t: "plan.log", date: dk, id: "top", entry: isDone(planDay(dk).st.top) ? null : { s: "y", k: "top", m: 0 } }); },
+  "pl-sleep"(el) { const dk = el.dataset.date, v = planDay(dk).sleep; dispatch({ t: "plan.day", date: dk, patch: { sleep: v ? Math.max(0.5, Math.min(16, v + +el.dataset.d)) : 7.5 } }); },
+  "pl-skip"(el) {
+    const e = planDay(el.dataset.date).st[el.dataset.id];
+    if (el.dataset.date > todayKey()) return;
+    openSheet("planskip", { id: el.dataset.id, date: el.dataset.date, draft: { why: e?.why || "", to: e?.to || "", at: "" } });
+  },
+  "pl-to"(el) { draftSet("to", UI.sheet.params.draft.to === el.dataset.k ? "" : el.dataset.k); },
+  "pl-mark"(el) {
+    syncDraftInputs();
+    const p = UI.sheet.params, it = planFind(p.id, p.date), s = el.dataset.s; if (!it) return closeSheet();
+    const old = planDay(p.date).st[p.id];
+    const xid = (to) => `x_${p.date}_${it.id}`.slice(0, 60);
+    if (old?.to && (s !== "n" || old.to !== p.draft.to)) dispatch({ t: "plan.extraDel", date: old.to, id: xid() }, { silent: true });
+    const why = p.draft.why.trim(), to = s === "n" && isDK(p.draft.to) ? p.draft.to : "";
+    if (to) {
+      const start = isHM(p.draft.at) ? p.draft.at : "", len = itemMinutes(it), st = hmMin(start);
+      const endM = st != null ? st + len : null;
+      const end = len && endM != null && endM < 1440 ? `${String(Math.floor(endM / 60)).padStart(2, "0")}:${String(endM % 60).padStart(2, "0")}` : "";
+      const prev = planDay(to).extra.find(x => x.id === xid());
+      const item = { ...it, id: xid(), days: [], start: start || prev?.start || "", end: start ? end : prev?.end || "", from: "", missed: p.date };
+      dispatch({ t: "plan.extra", date: to, item }, { silent: true });
+    }
+    dispatch({ t: "plan.log", date: p.date, id: it.id, entry: s ? planEntry(it, s, s === "n" ? { why, to } : {}) : null }, { silent: true });
+    closeSheet();
+  },
+  "pl-focus"(el) { const it = planFind(el.dataset.id, todayKey()); UI.focusLabel = planDay(addDaysKey(todayKey(), -1)).top || it?.title || ""; UI.focusDur = 25; navTo("focus"); },
+  "pl-gym"(el) { UI.gymSid = el.dataset.sid; navTo("gym"); },
+  "pl-gymdone"(el) {
+    const dk = todayKey(), sid = el.dataset.sid, st = planDay(dk).st;
+    let it = planItems(dk).find(x => x.kind === "gym" && x.gym === sid) || planItems(dk).find(x => x.kind === "gym" && !st[x.id]);
+    if (!it) { const s = S.plan.gym.find(x => x.id === sid); it = normItem({ id: `x_${dk}_${sid}`.slice(0, 60), title: s.name, kind: "gym", gym: sid }); if (dispatch({ t: "plan.extra", date: dk, item: it }, { silent: true }) === false) return; }
+    if (dispatch({ t: "plan.log", date: dk, id: it.id, entry: planEntry(it, "y") }, { silent: true }) === false) return;
+    UI.gymSid = null; UI.planDate = null; navTo("today"); toast("Training opgeslagen");
+  },
+  async "pl-copy"(el) {
+    const text = checkinText(el.dataset.date);
+    try { await navigator.clipboard.writeText(text); toast("Gekopieerd. Plak het in je gesprek met Claude."); }
+    catch { openSheet("plancopy", { text }); }
+  },
+  "pl-paste"() { openSheet("planpaste", { draft: { text: "" } }); },
+  "pl-paste-go"() {
+    syncDraftInputs();
+    const t = UI.sheet.params.draft.text.trim(), m = /#plan=([\w-]+)/.exec(t);
+    let plan = null;
+    try { plan = normPlan(JSON.parse(m ? b64decodeUtf8(m[1].replace(/-/g, "+").replace(/_/g, "/")) : t)); } catch {}
+    if (!plan) { toast("Dit is geen geldig weekplan."); return; }
+    openSheet("planimport", { plan });
+  },
+  "pl-import"() { const plan = UI.sheet.params.plan; if (dispatch({ t: "plan.set", plan }, { silent: true }) === false) return; UI.view = "today"; closeSheet(); toast("Je weekplan staat klaar"); },
+  "pl-empty"() { dispatch({ t: "plan.set", plan: { items: [], goals: [], gym: [], rules: [] } }, { silent: true }); navTo("week"); },
+  "pl-edit"(el) { const it = S.plan.items.find(i => i.id === el.dataset.id); if (it) openSheet("planitem", { draft: { ...it, days: [...it.days] } }); },
+  "pl-new"(el) { openSheet("planitem", { isNew: true, draft: { id: newId("pi"), title: "", kind: "other", days: [+el.dataset.dow], start: "", end: "", check: true, mini: "", bring: "", gym: "", from: todayKey() } }); },
+  "pl-kind"(el) { draftSet("kind", el.dataset.k); }, "pl-gsel"(el) { draftSet("gym", el.dataset.k); }, "pl-unit"(el) { draftSet("unit", el.dataset.k); },
+  "pl-chk"() { draftSet("check", !UI.sheet.params.draft.check); },
+  "pl-dow"(el) { const n = +el.dataset.n, d = UI.sheet.params.draft.days; draftSet("days", d.includes(n) ? d.filter(x => x !== n) : [...d, n]); },
+  "pl-item-save"() {
+    syncDraftInputs(); const d = UI.sheet.params.draft;
+    if (!d.title.trim()) { toast("Geef het blok een naam."); return; }
+    if (!d.days.length) { toast("Kies minstens één dag."); return; }
+    if (d.start && d.end && d.end <= d.start) { toast("De eindtijd ligt voor de begintijd."); return; }
+    if (dispatch({ t: "plan.item", item: { ...d, title: d.title.trim() } }, { silent: true }) !== false) closeSheet();
+  },
+  "pl-item-delete"() {
+    if (UI.confirm2 !== "plitem") { UI.confirm2 = "plitem"; syncDraftInputs(); renderSheet(); return; }
+    UI.confirm2 = null; dispatch({ t: "plan.itemDel", id: UI.sheet.params.draft.id }, { silent: true }); closeSheet();
+  },
+  "pl-session-new"() { dispatch({ t: "plan.gym", gym: [{ id: "A", name: "Gym A", ex: [] }] }); },
+  "pl-ex"(el) {
+    const s = S.plan.gym.find(x => x.id === el.dataset.sid), e = s?.ex.find(x => x.id === el.dataset.id); if (!s) return;
+    openSheet("planex", { sid: s.id, id: e?.id || "", draft: e ? { ...e } : { name: "", sets: 3, lo: 8, hi: 12, unit: "kg" } });
+  },
+  "pl-ex-save"() {
+    syncDraftInputs(); const p = UI.sheet.params, d = p.draft;
+    if (!d.name.trim()) { toast("Geef de oefening een naam."); return; }
+    const ex = { ...d, id: p.id || newId("ex"), name: d.name.trim() };
+    if (dispatch({ t: "plan.gym", gym: S.plan.gym.map(s => s.id !== p.sid ? s : { ...s, ex: p.id ? s.ex.map(x => x.id === p.id ? ex : x) : [...s.ex, ex] }) }, { silent: true }) !== false) closeSheet();
+  },
+  "pl-ex-delete"() {
+    if (UI.confirm2 !== "plex") { UI.confirm2 = "plex"; syncDraftInputs(); renderSheet(); return; }
+    UI.confirm2 = null; const p = UI.sheet.params;
+    dispatch({ t: "plan.gym", gym: S.plan.gym.map(s => s.id !== p.sid ? s : { ...s, ex: s.ex.filter(x => x.id !== p.id) }) }, { silent: true }); closeSheet();
+  },
+};
+PLAN_SHEETS.plancopy = (p) => `<h2>Kopieer je check-in</h2><textarea class="text-input" rows="10" readonly id="export-json">${esc(p.text)}</textarea>
+  <div class="sheet-footer"><button class="btn btn-ghost" data-action="export-select">Alles selecteren</button></div>`;
+document.addEventListener("change", (e) => {
+  const el = e.target;
+  if (el.matches("[data-pl-top]")) dispatch({ t: "plan.day", date: el.dataset.plTop, patch: { top: el.value.trim() } }, { silent: true });
+  else if (el.matches("[data-set]")) {
+    const { sid, ex: eid } = el.dataset, i = +el.dataset.set, dk = todayKey();
+    const ex = S.plan?.gym.find(s => s.id === sid)?.ex.find(x => x.id === eid); if (!ex) return;
+    const sets = Array.from({ length: ex.sets }, (_, j) => [...(planDay(dk).gym[sid]?.[eid]?.[j] || [null, null])]);
+    sets[i][+el.dataset.f] = numOrNull(el.value.trim());
+    if (el.value.trim() && sets[i][+el.dataset.f] === null) { el.value = ""; toast("Vul een getal in."); }
+    if (ex.unit === "kg" && sets[i][1] && sets[i][0] === null) {
+      const kg = (i > 0 ? sets[i - 1][0] : null) ?? nextWeight(ex, lastSets(eid, dk))?.kg ?? null; // assume the shown or previous weight
+      if (kg !== null) { sets[i][0] = kg; const k = el.parentElement.querySelector(`[data-set="${i}"][data-f="0"]`); if (k) k.value = nlNum(kg); }
+    }
+    dispatch({ t: "plan.sets", date: dk, sid, eid, sets }, { silent: true });
+  }
+});
+
+const VIEWS = { today: viewToday, week: viewWeek, gym: viewGym, progress: viewProgress, more: viewMore, home: viewHome, planner: viewPlanner, calendar: viewCalendar, focus: viewFocus, habits: viewHabits };
 /* ============================================================
    sheets
    ============================================================ */
 const SHEETS = {
+  ...PLAN_SHEETS,
   task(p) {
     const d = p.draft;
     const isEdit = !!p.id;
@@ -3191,6 +3851,7 @@ function flushSummary() {
 function currentCW() { return currentWeekKey(); }
 
 const ACTIONS = {
+  ...PLAN_ACTIONS,
   nav(el) { navTo(el.dataset.view, el.dataset.tab || null); },
   "planner-tab"(el) { navTo("planner", el.dataset.tab); },
   "week-nav"(el) { UI.weekKey = addWeeks(UI.weekKey, +el.dataset.dir); render(); },
@@ -3947,7 +4608,7 @@ document.getElementById("save-chip").addEventListener("click", () => {
 /* router */
 let suppressHashRender = false;
 function parseHash() {
-  const m = /^#\/(home|planner|calendar|focus|habits)(?:\/(study|work|personal))?/.exec(location.hash);
+  const m = /^#\/(today|week|gym|progress|more|home|planner|calendar|focus|habits)(?:\/(study|work|personal))?/.exec(location.hash);
   if (!m) return;
   UI.view = m[1];
   if (m[1] === "planner" && m[2]) UI.plannerTab = m[2];
@@ -3962,6 +4623,7 @@ function navTo(view, tab) {
 }
 window.addEventListener("hashchange", () => {
   if (suppressHashRender) { suppressHashRender = false; return; }
+  if (checkPlanLink()) return;
   parseHash(); render();
 });
 
@@ -3973,7 +4635,9 @@ function render() {
   const focusSel = sheetRoot.contains(document.activeElement) ? null : focusSelectorFor(document.activeElement);
   renderShell();
   document.getElementById("page-title").textContent =
-    UI.view === "planner" ? CAT_LABEL[UI.plannerTab] : ({ home: "Home", calendar: "Calendar", focus: "Focus", habits: "Habits" })[UI.view] || "Home";
+    VIEW_TITLE[UI.view] || "Vandaag";
+  const cwk = parseWeekKey(currentWeekKey());
+  document.getElementById("os-week").textContent = `${cwk.year} / ${String(cwk.week).padStart(2, "0")}`;
   materializeWeek(currentWeekKey());
   if (UI.view === "planner" || UI.view === "habits") materializeWeek(UI.weekKey);
   document.getElementById("view").innerHTML = VIEWS[UI.view]();
